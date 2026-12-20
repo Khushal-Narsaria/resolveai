@@ -1,0 +1,208 @@
+-- generated 2026-12-20T22:18:34Z on the seeded demo database (synthetic data)
+    queue    | resolved | median_hours | p90_hours | resolution_sla_attainment 
+-------------+----------+--------------+-----------+---------------------------
+ ACCOUNT     |       81 |        29.89 |     55.72 |                    0.9383
+ CASH        |       52 |        26.53 |     64.29 |                    0.9423
+ ESCALATIONS |       24 |        16.13 |     42.92 |                    0.9167
+ TRANSFERS   |      125 |        15.66 |     40.88 |                    0.9280
+ PAYMENTS    |      139 |        15.57 |     42.09 |                    0.9496
+ CARDS       |      173 |         8.99 |     21.31 |                    0.9306
+(6 rows)
+
+    day     | created | rolling_7d 
+------------+---------+------------
+ 2026-10-21 |       0 |       0.00
+ 2026-10-22 |      16 |       8.00
+ 2026-10-23 |      15 |      10.33
+ 2026-10-24 |       4 |       8.75
+ 2026-10-25 |       5 |       8.00
+ 2026-10-26 |      16 |       9.33
+ 2026-10-27 |      10 |       9.43
+ 2026-10-28 |      14 |      11.43
+ 2026-10-29 |      15 |      11.29
+ 2026-10-30 |      12 |      10.86
+ 2026-10-31 |       5 |      11.00
+ 2026-11-01 |       6 |      11.14
+ 2026-11-02 |       9 |      10.14
+ 2026-11-03 |       6 |       9.57
+ 2026-11-04 |      10 |       9.00
+ 2026-11-05 |      22 |      10.00
+ 2026-11-06 |       9 |       9.57
+ 2026-11-07 |       6 |       9.71
+ 2026-11-08 |       3 |       9.29
+ 2026-11-09 |       7 |       9.00
+ 2026-11-10 |      11 |       9.71
+ 2026-11-11 |       4 |       8.86
+ 2026-11-12 |      10 |       7.14
+ 2026-11-13 |      13 |       7.71
+ 2026-11-14 |       7 |       7.86
+ 2026-11-15 |      12 |       9.14
+ 2026-11-16 |      12 |       9.86
+ 2026-11-17 |      10 |       9.71
+ 2026-11-18 |       7 |      10.14
+ 2026-11-19 |      14 |      10.71
+ 2026-11-20 |      10 |      10.29
+ 2026-11-21 |       9 |      10.57
+ 2026-11-22 |       5 |       9.57
+ 2026-11-23 |      10 |       9.29
+ 2026-11-24 |       8 |       9.00
+ 2026-11-25 |      10 |       9.43
+ 2026-11-26 |      17 |       9.86
+ 2026-11-27 |      15 |      10.57
+ 2026-11-28 |       4 |       9.86
+ 2026-11-29 |       5 |       9.86
+ 2026-11-30 |      12 |      10.14
+ 2026-12-01 |      11 |      10.57
+ 2026-12-02 |      13 |      11.00
+ 2026-12-03 |      20 |      11.43
+ 2026-12-04 |       7 |      10.29
+ 2026-12-05 |       2 |      10.00
+ 2026-12-06 |      11 |      10.86
+ 2026-12-07 |      11 |      10.71
+ 2026-12-08 |       8 |      10.29
+ 2026-12-09 |      12 |      10.14
+ 2026-12-10 |      14 |       9.29
+ 2026-12-11 |      13 |      10.14
+ 2026-12-12 |      11 |      11.43
+ 2026-12-13 |       3 |      10.29
+ 2026-12-14 |      12 |      10.43
+ 2026-12-15 |      10 |      10.71
+ 2026-12-16 |      12 |      10.71
+ 2026-12-17 |      16 |      11.00
+ 2026-12-18 |      13 |      11.00
+ 2026-12-19 |       4 |      10.00
+ 2026-12-20 |       5 |      10.29
+(61 rows)
+
+ model_id |             model             | shown | decided | accepted | acceptance_rate | top1_acceptance_rate 
+----------+-------------------------------+-------+---------+----------+-----------------+----------------------
+        1 | all-MiniLM-L6-v2@1110a243fdf4 |  1667 |     692 |      170 |          0.2457 |               0.2660
+(1 row)
+
+    queue    | priority | measured | attainment 
+-------------+----------+----------+------------
+ ACCOUNT     | HIGH     |       14 |     0.9286
+ ACCOUNT     | LOW      |       11 |     1.0000
+ ACCOUNT     | MEDIUM   |       43 |     0.9535
+ ACCOUNT     | URGENT   |       14 |     0.8571
+ CARDS       | HIGH     |       34 |     0.9412
+ CARDS       | LOW      |       29 |     0.8621
+ CARDS       | MEDIUM   |       83 |     0.8675
+ CARDS       | URGENT   |       28 |     0.8571
+ CASH        | HIGH     |       11 |     0.8182
+ CASH        | LOW      |       12 |     1.0000
+ CASH        | MEDIUM   |       22 |     0.8182
+ CASH        | URGENT   |       10 |     0.9000
+ ESCALATIONS | HIGH     |        3 |     0.6667
+ ESCALATIONS | LOW      |        4 |     0.7500
+ ESCALATIONS | MEDIUM   |       13 |     0.9231
+ ESCALATIONS | URGENT   |        4 |     1.0000
+ PAYMENTS    | HIGH     |       33 |     0.9697
+ PAYMENTS    | LOW      |       31 |     0.9032
+ PAYMENTS    | MEDIUM   |       56 |     0.9107
+ PAYMENTS    | URGENT   |       21 |     0.7619
+ TRANSFERS   | HIGH     |       24 |     0.9583
+ TRANSFERS   | LOW      |       25 |     0.8800
+ TRANSFERS   | MEDIUM   |       55 |     0.8909
+ TRANSFERS   | URGENT   |       23 |     0.9130
+(24 rows)
+
+ id |    display_name    |    queue    | capacity | active_load 
+----+--------------------+-------------+----------+-------------
+ 12 | Luca (Account)     | ACCOUNT     |       10 |           1
+ 11 | Kiri (Account)     | ACCOUNT     |        6 |           0
+  3 | Chen (Cards)       | CARDS       |        8 |           1
+  2 | Bruno (Cards)      | CARDS       |       10 |           0
+  1 | Asha (Cards)       | CARDS       |       10 |           0
+  8 | Hugo (Cash)        | CASH        |        6 |           1
+  7 | Greta (Cash)       | CASH        |        8 |           1
+ 13 | Mina (Escalations) | ESCALATIONS |        6 |           0
+  5 | Elif (Payments)    | PAYMENTS    |       10 |           1
+  6 | Femi (Payments)    | PAYMENTS    |       10 |           0
+  4 | Dara (Payments)    | PAYMENTS    |        6 |           0
+  9 | Ines (Transfers)   | TRANSFERS   |       10 |           1
+ 10 | Jonas (Transfers)  | TRANSFERS   |        6 |           0
+ 14 | Nils (Triage)      | TRIAGE      |       10 |           0
+(14 rows)
+
+ article_key |  decision_reason   | n  
+-------------+--------------------+----
+ KB-101      | IRRELEVANT         | 22
+ KB-251      | IRRELEVANT         | 20
+ KB-112      | IRRELEVANT         | 15
+ KB-251      | PARTIALLY_RELEVANT | 14
+ KB-252      | IRRELEVANT         | 14
+ KB-121      | IRRELEVANT         | 13
+ KB-421      | IRRELEVANT         | 12
+ KB-252      | WRONG_POLICY       | 12
+ KB-401      | IRRELEVANT         | 11
+ KB-122      | IRRELEVANT         | 11
+ KB-232      | WRONG_POLICY       | 10
+ KB-132      | IRRELEVANT         | 10
+ KB-311      | IRRELEVANT         |  9
+ KB-121      | WRONG_POLICY       |  9
+ KB-231      | IRRELEVANT         |  9
+ KB-232      | IRRELEVANT         |  9
+ KB-311      | PARTIALLY_RELEVANT |  8
+ KB-221      | IRRELEVANT         |  8
+ KB-222      | WRONG_POLICY       |  8
+ KB-131      | IRRELEVANT         |  8
+(20 rows)
+
+                                                               QUERY PLAN                                                               
+----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..8.29 rows=1 width=77) (actual time=0.008..0.009 rows=0 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan using ticket_queue_status_idx on tickets  (cost=0.28..8.29 rows=1 width=77) (actual time=0.008..0.008 rows=0 loops=1)
+         Index Cond: ((queue_id = 1) AND ((status)::text = 'IN_PROGRESS'::text))
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=39
+ Planning Time: 0.115 ms
+ Execution Time: 0.014 ms
+(9 rows)
+
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=15.74..15.75 rows=5 width=32) (actual time=0.372..0.374 rows=5 loops=1)
+   Buffers: shared hit=556
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.14..0.49 rows=1 width=647) (actual time=0.002..0.002 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Index Scan using pk_article_chunks on article_chunks article_chunks_1  (cost=0.14..28.02 rows=81 width=647) (actual time=0.002..0.002 rows=1 loops=1)
+                 Buffers: shared hit=2
+   InitPlan 2 (returns $1)
+     ->  Limit  (cost=0.14..0.49 rows=1 width=647) (actual time=0.001..0.001 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Index Scan using pk_article_chunks on article_chunks article_chunks_2  (cost=0.14..28.02 rows=81 width=647) (actual time=0.001..0.001 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Sort  (cost=14.76..14.97 rows=81 width=32) (actual time=0.372..0.372 rows=5 loops=1)
+         Sort Key: ((article_chunks.embedding <=> $1))
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=556
+         ->  Seq Scan on article_chunks  (cost=0.00..13.42 rows=81 width=32) (actual time=0.032..0.363 rows=81 loops=1)
+               Buffers: shared hit=556
+ Planning:
+   Buffers: shared hit=79
+ Planning Time: 0.347 ms
+ Execution Time: 0.387 ms
+(22 rows)
+
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=89.09..92.12 rows=5 width=24) (actual time=0.139..0.149 rows=5 loops=1)
+   Buffers: shared hit=153
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.14..0.49 rows=1 width=647) (actual time=0.003..0.003 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Index Scan using pk_article_chunks on article_chunks article_chunks_1  (cost=0.14..28.02 rows=81 width=647) (actual time=0.003..0.003 rows=1 loops=1)
+                 Buffers: shared hit=2
+   ->  Index Scan using chunks_cos_idx on article_chunks  (cost=88.61..137.62 rows=81 width=24) (actual time=0.139..0.148 rows=5 loops=1)
+         Order By: (embedding <=> $0)
+         Buffers: shared hit=153
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.035 ms
+ Execution Time: 0.158 ms
+(14 rows)
+
