@@ -1,0 +1,15 @@
+{
+  "encoder": "all-MiniLM-L6-v2@1110a243fdf4",
+  "production_ranker": "sbert",
+  "semantic_threshold": 0.396598,
+  "bm25_threshold": 1.575693,
+  "hybrid": {
+    "k": 10,
+    "semantic_weight": 2.0,
+    "threshold": 0.204762
+  },
+  "top_k": 5,
+  "candidate_k": 40,
+  "selected_on": "validation split only",
+  "duplicate_threshold": 0.5
+}

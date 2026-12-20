@@ -1,0 +1,3060 @@
+{
+  "encoder": "all-MiniLM-L6-v2@1110a243fdf4",
+  "kb_version": "kb-2026.12-v1",
+  "eval_manifest_sha256": {
+    "queries.jsonl": "3a064851c9a5280b09d422732c285da80c687ebcbf708258c360f484a1c1d008",
+    "qrels.jsonl": "e2be8c39d5559d56c45571ad398454d7718d7e5222eb02d1e4bb90392a5ce3cc",
+    "candidate_pools.jsonl": "9964ebd8c92e44eee0fbbc217746e9082bc07f49d076f473a71f313d602cffa3",
+    "handwritten_queries.jsonl": "6595d6850dbdc87b63e6702cf7f23aa37ee2b908c65978f26c8a2e8309f462ff"
+  },
+  "protocol": {
+    "k": 5,
+    "mrr_k": 10,
+    "relevance": "grade >= 1 (strict sensitivity: grade 2)",
+    "operating_point": "per-ranker threshold on the top-5 article score, chosen on validation for pair recall >= 0.6",
+    "pair_pool": "every (query, article) pair of the English test queries against the full frozen corpus",
+    "bootstrap": "2,000 query resamples, seed 20261221; paired sign-flip permutation test with 10,000 permutations"
+  },
+  "test_sizes": {
+    "in_scope": 720,
+    "ambiguous": 24,
+    "out_of_scope": 200,
+    "pairs": 44368
+  },
+  "validation": {
+    "hybrid": {
+      "threshold": 0.204762,
+      "tp": 720,
+      "fp": 817,
+      "tn": 19663,
+      "fn": 467,
+      "false_positive_rate": 0.0399,
+      "pair_recall": 0.6066,
+      "pair_precision": 0.4684
+    },
+    "tfidf": {
+      "threshold": 0.112447,
+      "tp": 713,
+      "fp": 1371,
+      "tn": 19109,
+      "fn": 474,
+      "false_positive_rate": 0.0669,
+      "pair_recall": 0.6007,
+      "pair_precision": 0.3421
+    },
+    "bm25": {
+      "threshold": 1.575693,
+      "tp": 715,
+      "fp": 1519,
+      "tn": 18961,
+      "fn": 472,
+      "false_positive_rate": 0.0742,
+      "pair_recall": 0.6024,
+      "pair_precision": 0.3201
+    },
+    "sbert": {
+      "threshold": 0.396598,
+      "tp": 713,
+      "fp": 862,
+      "tn": 19618,
+      "fn": 474,
+      "false_positive_rate": 0.0421,
+      "pair_recall": 0.6007,
+      "pair_precision": 0.4527
+    }
+  },
+  "rankers": {
+    "tfidf": {
+      "in_scope": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.4936,
+          "ci95": [
+            0.4783,
+            0.5081
+          ]
+        },
+        "recall@5": {
+          "mean": 0.6684,
+          "ci95": [
+            0.6483,
+            0.6884
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.8567,
+          "ci95": [
+            0.8358,
+            0.8761
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.6981,
+          "ci95": [
+            0.6777,
+            0.7175
+          ]
+        }
+      },
+      "in_scope_strict_grade2": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.3811,
+          "ci95": [
+            0.3697,
+            0.3928
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7458,
+          "ci95": [
+            0.7236,
+            0.7669
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.8182,
+          "ci95": [
+            0.7968,
+            0.8402
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.6981,
+          "ci95": [
+            0.6777,
+            0.7175
+          ]
+        }
+      },
+      "ambiguous_handwritten": {
+        "n_queries": 24,
+        "precision@5": {
+          "mean": 0.5083,
+          "ci95": [
+            0.4333,
+            0.5833
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7264,
+          "ci95": [
+            0.6271,
+            0.8174
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9375,
+          "ci95": [
+            0.875,
+            1.0
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.7638,
+          "ci95": [
+            0.675,
+            0.8423
+          ]
+        }
+      },
+      "operating_point": {
+        "threshold": 0.112447,
+        "tp": 1775,
+        "fp": 2445,
+        "tn": 39076,
+        "fn": 1072,
+        "false_positive_rate": 0.0589,
+        "pair_recall": 0.6235,
+        "pair_precision": 0.4206
+      },
+      "hard_negative_pool": {
+        "tp": 1775,
+        "fp": 944,
+        "tn": 7108,
+        "fn": 1072,
+        "false_positive_rate": 0.1172,
+        "pair_recall": 0.6235,
+        "pair_precision": 0.6528
+      },
+      "coverage_in_scope": 0.9986,
+      "abstention_out_of_scope": 0.0
+    },
+    "bm25": {
+      "in_scope": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.4814,
+          "ci95": [
+            0.4656,
+            0.4964
+          ]
+        },
+        "recall@5": {
+          "mean": 0.6526,
+          "ci95": [
+            0.6322,
+            0.6733
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.843,
+          "ci95": [
+            0.8213,
+            0.8629
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.6867,
+          "ci95": [
+            0.6652,
+            0.7069
+          ]
+        }
+      },
+      "in_scope_strict_grade2": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.3733,
+          "ci95": [
+            0.3619,
+            0.3847
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7322,
+          "ci95": [
+            0.7081,
+            0.7549
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.7976,
+          "ci95": [
+            0.7737,
+            0.8197
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.6867,
+          "ci95": [
+            0.6652,
+            0.7069
+          ]
+        }
+      },
+      "ambiguous_handwritten": {
+        "n_queries": 24,
+        "precision@5": {
+          "mean": 0.5167,
+          "ci95": [
+            0.45,
+            0.5917
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7368,
+          "ci95": [
+            0.6451,
+            0.8271
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9375,
+          "ci95": [
+            0.875,
+            1.0
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.759,
+          "ci95": [
+            0.6681,
+            0.8425
+          ]
+        }
+      },
+      "operating_point": {
+        "threshold": 1.575693,
+        "tp": 1783,
+        "fp": 2728,
+        "tn": 38793,
+        "fn": 1064,
+        "false_positive_rate": 0.0657,
+        "pair_recall": 0.6263,
+        "pair_precision": 0.3953
+      },
+      "hard_negative_pool": {
+        "tp": 1783,
+        "fp": 1037,
+        "tn": 7015,
+        "fn": 1064,
+        "false_positive_rate": 0.1288,
+        "pair_recall": 0.6263,
+        "pair_precision": 0.6323
+      },
+      "coverage_in_scope": 0.9986,
+      "abstention_out_of_scope": 0.0
+    },
+    "sbert": {
+      "in_scope": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.5189,
+          "ci95": [
+            0.5069,
+            0.5303
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7053,
+          "ci95": [
+            0.6878,
+            0.7223
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9352,
+          "ci95": [
+            0.9211,
+            0.9483
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.7689,
+          "ci95": [
+            0.7531,
+            0.784
+          ]
+        }
+      },
+      "in_scope_strict_grade2": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.4169,
+          "ci95": [
+            0.4067,
+            0.4267
+          ]
+        },
+        "recall@5": {
+          "mean": 0.81,
+          "ci95": [
+            0.7914,
+            0.8278
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9124,
+          "ci95": [
+            0.8957,
+            0.9275
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.7689,
+          "ci95": [
+            0.7531,
+            0.784
+          ]
+        }
+      },
+      "ambiguous_handwritten": {
+        "n_queries": 24,
+        "precision@5": {
+          "mean": 0.5417,
+          "ci95": [
+            0.475,
+            0.6167
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7708,
+          "ci95": [
+            0.6743,
+            0.8528
+          ]
+        },
+        "mrr@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.8188,
+          "ci95": [
+            0.7697,
+            0.8671
+          ]
+        }
+      },
+      "operating_point": {
+        "threshold": 0.396598,
+        "tp": 1690,
+        "fp": 1748,
+        "tn": 39773,
+        "fn": 1157,
+        "false_positive_rate": 0.0421,
+        "pair_recall": 0.5936,
+        "pair_precision": 0.4916
+      },
+      "hard_negative_pool": {
+        "tp": 1690,
+        "fp": 840,
+        "tn": 7212,
+        "fn": 1157,
+        "false_positive_rate": 0.1043,
+        "pair_recall": 0.5936,
+        "pair_precision": 0.668
+      },
+      "coverage_in_scope": 0.9667,
+      "abstention_out_of_scope": 0.22
+    },
+    "hybrid": {
+      "in_scope": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.545,
+          "ci95": [
+            0.5322,
+            0.5575
+          ]
+        },
+        "recall@5": {
+          "mean": 0.7367,
+          "ci95": [
+            0.7194,
+            0.7536
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9381,
+          "ci95": [
+            0.924,
+            0.9508
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.7905,
+          "ci95": [
+            0.7742,
+            0.8059
+          ]
+        }
+      },
+      "in_scope_strict_grade2": {
+        "n_queries": 720,
+        "precision@5": {
+          "mean": 0.4278,
+          "ci95": [
+            0.4181,
+            0.4375
+          ]
+        },
+        "recall@5": {
+          "mean": 0.8299,
+          "ci95": [
+            0.8118,
+            0.8472
+          ]
+        },
+        "mrr@10": {
+          "mean": 0.9142,
+          "ci95": [
+            0.8978,
+            0.929
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.7905,
+          "ci95": [
+            0.7742,
+            0.8059
+          ]
+        }
+      },
+      "ambiguous_handwritten": {
+        "n_queries": 24,
+        "precision@5": {
+          "mean": 0.5833,
+          "ci95": [
+            0.5083,
+            0.65
+          ]
+        },
+        "recall@5": {
+          "mean": 0.8236,
+          "ci95": [
+            0.734,
+            0.9014
+          ]
+        },
+        "mrr@10": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "ndcg@5": {
+          "mean": 0.8538,
+          "ci95": [
+            0.8056,
+            0.9028
+          ]
+        }
+      },
+      "operating_point": {
+        "threshold": 0.204762,
+        "tp": 1745,
+        "fp": 1387,
+        "tn": 40134,
+        "fn": 1102,
+        "false_positive_rate": 0.0334,
+        "pair_recall": 0.6129,
+        "pair_precision": 0.5572
+      },
+      "hard_negative_pool": {
+        "tp": 1745,
+        "fp": 706,
+        "tn": 7346,
+        "fn": 1102,
+        "false_positive_rate": 0.0877,
+        "pair_recall": 0.6129,
+        "pair_precision": 0.712
+      },
+      "coverage_in_scope": 1.0,
+      "abstention_out_of_scope": 0.0
+    }
+  },
+  "paired_comparisons": {
+    "sbert_vs_tfidf": {
+      "precision@5": {
+        "n_queries": 720,
+        "mean_difference": 0.02528,
+        "ci95_low": 0.01194,
+        "ci95_high": 0.03944,
+        "p_value_permutation": 0.0003,
+        "effect_size_dz": 0.13773
+      },
+      "recall@5": {
+        "n_queries": 720,
+        "mean_difference": 0.0369,
+        "ci95_low": 0.02053,
+        "ci95_high": 0.05461,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.16005
+      },
+      "mrr@10": {
+        "n_queries": 720,
+        "mean_difference": 0.07853,
+        "ci95_low": 0.05864,
+        "ci95_high": 0.0983,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.28067
+      },
+      "ndcg@5": {
+        "n_queries": 720,
+        "mean_difference": 0.07083,
+        "ci95_low": 0.05457,
+        "ci95_high": 0.08794,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.30789
+      }
+    },
+    "sbert_vs_bm25": {
+      "precision@5": {
+        "n_queries": 720,
+        "mean_difference": 0.0375,
+        "ci95_low": 0.0236,
+        "ci95_high": 0.0525,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.19575
+      },
+      "recall@5": {
+        "n_queries": 720,
+        "mean_difference": 0.05271,
+        "ci95_low": 0.035,
+        "ci95_high": 0.07084,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.21778
+      },
+      "mrr@10": {
+        "n_queries": 720,
+        "mean_difference": 0.09223,
+        "ci95_low": 0.07103,
+        "ci95_high": 0.11264,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.31563
+      },
+      "ndcg@5": {
+        "n_queries": 720,
+        "mean_difference": 0.08224,
+        "ci95_low": 0.06557,
+        "ci95_high": 0.10028,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.34764
+      }
+    },
+    "hybrid_vs_sbert": {
+      "precision@5": {
+        "n_queries": 720,
+        "mean_difference": 0.02611,
+        "ci95_low": 0.01944,
+        "ci95_high": 0.03361,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.28053
+      },
+      "recall@5": {
+        "n_queries": 720,
+        "mean_difference": 0.03141,
+        "ci95_low": 0.0228,
+        "ci95_high": 0.04107,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.26093
+      },
+      "mrr@10": {
+        "n_queries": 720,
+        "mean_difference": 0.00291,
+        "ci95_low": -0.00607,
+        "ci95_high": 0.01227,
+        "p_value_permutation": 0.55854,
+        "effect_size_dz": 0.02202
+      },
+      "ndcg@5": {
+        "n_queries": 720,
+        "mean_difference": 0.0215,
+        "ci95_low": 0.01422,
+        "ci95_high": 0.02876,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.21985
+      }
+    },
+    "hybrid_vs_bm25": {
+      "precision@5": {
+        "n_queries": 720,
+        "mean_difference": 0.06361,
+        "ci95_low": 0.05222,
+        "ci95_high": 0.07556,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.39248
+      },
+      "recall@5": {
+        "n_queries": 720,
+        "mean_difference": 0.08412,
+        "ci95_low": 0.06998,
+        "ci95_high": 0.09891,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.40713
+      },
+      "mrr@10": {
+        "n_queries": 720,
+        "mean_difference": 0.09514,
+        "ci95_low": 0.07614,
+        "ci95_high": 0.11291,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.37041
+      },
+      "ndcg@5": {
+        "n_queries": 720,
+        "mean_difference": 0.10375,
+        "ci95_low": 0.08948,
+        "ci95_high": 0.11791,
+        "p_value_permutation": 0.0001,
+        "effect_size_dz": 0.53584
+      }
+    }
+  },
+  "false_positive_reduction": {
+    "sbert_vs_tfidf": {
+      "baseline_fp": 2445,
+      "model_fp": 1748,
+      "relative_reduction": 0.2851,
+      "ci95": [
+        0.2486,
+        0.32
+      ],
+      "baseline_pair_recall": 0.6235,
+      "model_pair_recall": 0.5936
+    },
+    "sbert_vs_bm25": {
+      "baseline_fp": 2728,
+      "model_fp": 1748,
+      "relative_reduction": 0.3592,
+      "ci95": [
+        0.3267,
+        0.3906
+      ],
+      "baseline_pair_recall": 0.6263,
+      "model_pair_recall": 0.5936
+    },
+    "hybrid_vs_tfidf": {
+      "baseline_fp": 2445,
+      "model_fp": 1387,
+      "relative_reduction": 0.4327,
+      "ci95": [
+        0.4091,
+        0.4564
+      ],
+      "baseline_pair_recall": 0.6235,
+      "model_pair_recall": 0.6129
+    },
+    "hybrid_vs_bm25": {
+      "baseline_fp": 2728,
+      "model_fp": 1387,
+      "relative_reduction": 0.4916,
+      "ci95": [
+        0.4706,
+        0.5129
+      ],
+      "baseline_pair_recall": 0.6263,
+      "model_pair_recall": 0.6129
+    }
+  },
+  "fp_at_matched_test_recall": {
+    "pair_recall>=0.4": {
+      "tfidf": {
+        "fp": 726,
+        "false_positive_rate": 0.01749,
+        "pair_recall": 0.4001
+      },
+      "bm25": {
+        "fp": 989,
+        "false_positive_rate": 0.02382,
+        "pair_recall": 0.4001
+      },
+      "sbert": {
+        "fp": 575,
+        "false_positive_rate": 0.01385,
+        "pair_recall": 0.4001
+      },
+      "hybrid": {
+        "fp": 448,
+        "false_positive_rate": 0.01079,
+        "pair_recall": 0.4099
+      }
+    },
+    "pair_recall>=0.5": {
+      "tfidf": {
+        "fp": 1276,
+        "false_positive_rate": 0.03073,
+        "pair_recall": 0.5002
+      },
+      "bm25": {
+        "fp": 1566,
+        "false_positive_rate": 0.03772,
+        "pair_recall": 0.5002
+      },
+      "sbert": {
+        "fp": 1102,
+        "false_positive_rate": 0.02654,
+        "pair_recall": 0.5002
+      },
+      "hybrid": {
+        "fp": 824,
+        "false_positive_rate": 0.01985,
+        "pair_recall": 0.5005
+      }
+    },
+    "pair_recall>=0.6": {
+      "tfidf": {
+        "fp": 2179,
+        "false_positive_rate": 0.05248,
+        "pair_recall": 0.6003
+      },
+      "bm25": {
+        "fp": 2482,
+        "false_positive_rate": 0.05978,
+        "pair_recall": 0.6024
+      },
+      "sbert": {
+        "fp": 1786,
+        "false_positive_rate": 0.04301,
+        "pair_recall": 0.6003
+      },
+      "hybrid": {
+        "fp": 1329,
+        "false_positive_rate": 0.03201,
+        "pair_recall": 0.6013
+      }
+    }
+  },
+  "slices": {
+    "tfidf": {
+      "intent": {
+        "card_arrival": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.365,
+            "ci95": [
+              0.315,
+              0.415
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6083,
+            "ci95": [
+              0.525,
+              0.6917
+            ]
+          },
+          "false_positive_rate": 0.06648,
+          "abstention": 0.0
+        },
+        "card_payment_fee_charged": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.485,
+            "ci95": [
+              0.415,
+              0.54
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6062,
+            "ci95": [
+              0.5188,
+              0.675
+            ]
+          },
+          "false_positive_rate": 0.05698,
+          "abstention": 0.0
+        },
+        "cash_withdrawal_charge": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.53,
+            "ci95": [
+              0.48,
+              0.575
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6625,
+            "ci95": [
+              0.6,
+              0.7188
+            ]
+          },
+          "false_positive_rate": 0.05291,
+          "abstention": 0.0
+        },
+        "compromised_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.46,
+            "ci95": [
+              0.4,
+              0.52
+            ]
+          },
+          "recall@5": {
+            "mean": 0.46,
+            "ci95": [
+              0.4,
+              0.52
+            ]
+          },
+          "false_positive_rate": 0.05298,
+          "abstention": 0.0
+        },
+        "declined_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.64,
+            "ci95": [
+              0.535,
+              0.745
+            ]
+          },
+          "recall@5": {
+            "mean": 0.64,
+            "ci95": [
+              0.535,
+              0.745
+            ]
+          },
+          "false_positive_rate": 0.04226,
+          "abstention": 0.0
+        },
+        "exchange_rate": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.59,
+            "ci95": [
+              0.575,
+              0.6
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9833,
+            "ci95": [
+              0.9583,
+              1.0
+            ]
+          },
+          "false_positive_rate": 0.03239,
+          "abstention": 0.0
+        },
+        "failed_transfer": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.565,
+            "ci95": [
+              0.51,
+              0.615
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7063,
+            "ci95": [
+              0.6375,
+              0.7688
+            ]
+          },
+          "false_positive_rate": 0.05,
+          "abstention": 0.0
+        },
+        "lost_or_stolen_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.63,
+            "ci95": [
+              0.565,
+              0.695
+            ]
+          },
+          "recall@5": {
+            "mean": 0.63,
+            "ci95": [
+              0.565,
+              0.695
+            ]
+          },
+          "false_positive_rate": 0.03452,
+          "abstention": 0.0
+        },
+        "passcode_forgotten": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.35,
+            "ci95": [
+              0.31,
+              0.385
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5833,
+            "ci95": [
+              0.5167,
+              0.6417
+            ]
+          },
+          "false_positive_rate": 0.05057,
+          "abstention": 0.025
+        },
+        "pending_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.48,
+            "ci95": [
+              0.4299,
+              0.525
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6,
+            "ci95": [
+              0.5373,
+              0.6562
+            ]
+          },
+          "false_positive_rate": 0.05581,
+          "abstention": 0.0
+        },
+        "pin_blocked": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.62,
+            "ci95": [
+              0.5849,
+              0.655
+            ]
+          },
+          "recall@5": {
+            "mean": 0.775,
+            "ci95": [
+              0.7311,
+              0.8187
+            ]
+          },
+          "false_positive_rate": 0.02674,
+          "abstention": 0.0
+        },
+        "request_refund": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.495,
+            "ci95": [
+              0.435,
+              0.55
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6188,
+            "ci95": [
+              0.5437,
+              0.6875
+            ]
+          },
+          "false_positive_rate": 0.05581,
+          "abstention": 0.0
+        },
+        "terminate_account": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.415,
+            "ci95": [
+              0.385,
+              0.445
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6917,
+            "ci95": [
+              0.6417,
+              0.7417
+            ]
+          },
+          "false_positive_rate": 0.03807,
+          "abstention": 0.0
+        },
+        "top_up_failed": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.365,
+            "ci95": [
+              0.33,
+              0.395
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9125,
+            "ci95": [
+              0.825,
+              0.9875
+            ]
+          },
+          "false_positive_rate": 0.04389,
+          "abstention": 0.0
+        },
+        "transaction_charged_twice": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.41,
+            "ci95": [
+              0.355,
+              0.465
+            ]
+          },
+          "recall@5": {
+            "mean": 0.41,
+            "ci95": [
+              0.355,
+              0.465
+            ]
+          },
+          "false_positive_rate": 0.05357,
+          "abstention": 0.0
+        },
+        "transfer_not_received_by_recipient": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.45,
+            "ci95": [
+              0.375,
+              0.525
+            ]
+          },
+          "recall@5": {
+            "mean": 0.45,
+            "ci95": [
+              0.375,
+              0.525
+            ]
+          },
+          "false_positive_rate": 0.05952,
+          "abstention": 0.0
+        },
+        "verify_my_identity": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.715,
+            "ci95": [
+              0.66,
+              0.76
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8938,
+            "ci95": [
+              0.825,
+              0.95
+            ]
+          },
+          "false_positive_rate": 0.02267,
+          "abstention": 0.0
+        },
+        "wrong_amount_of_cash_received": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.32,
+            "ci95": [
+              0.27,
+              0.365
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8,
+            "ci95": [
+              0.675,
+              0.9125
+            ]
+          },
+          "false_positive_rate": 0.07222,
+          "abstention": 0.0
+        }
+      },
+      "length": {
+        "long (>15 words)": {
+          "n_queries": 120,
+          "precision@5": {
+            "mean": 0.4633,
+            "ci95": [
+              0.4267,
+              0.4984
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5978,
+            "ci95": [
+              0.5511,
+              0.6457
+            ]
+          },
+          "false_positive_rate": 0.06057,
+          "abstention": 0.0
+        },
+        "medium (9-15 words)": {
+          "n_queries": 299,
+          "precision@5": {
+            "mean": 0.4763,
+            "ci95": [
+              0.4522,
+              0.501
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6496,
+            "ci95": [
+              0.6163,
+              0.6822
+            ]
+          },
+          "false_positive_rate": 0.0525,
+          "abstention": 0.0
+        },
+        "short (<=8 words)": {
+          "n_queries": 301,
+          "precision@5": {
+            "mean": 0.5229,
+            "ci95": [
+              0.499,
+              0.5455
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7153,
+            "ci95": [
+              0.6849,
+              0.7448
+            ]
+          },
+          "false_positive_rate": 0.03911,
+          "abstention": 0.0033
+        }
+      },
+      "spelling": {
+        "original": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4936,
+            "ci95": [
+              0.4783,
+              0.5081
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6684,
+            "ci95": [
+              0.6483,
+              0.6884
+            ]
+          },
+          "false_positive_rate": 0.04823,
+          "abstention": 0.0014
+        },
+        "synthetic_typos_2_edits": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4281,
+            "ci95": [
+              0.4103,
+              0.4453
+            ]
+          },
+          "recall@5": {
+            "mean": 0.582,
+            "ci95": [
+              0.5571,
+              0.6058
+            ]
+          },
+          "false_positive_rate": 0.05074,
+          "abstention": 0.0375
+        }
+      },
+      "language": {
+        "english (BANKING77 test)": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4936,
+            "ci95": [
+              0.4783,
+              0.5081
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6684,
+            "ci95": [
+              0.6483,
+              0.6884
+            ]
+          },
+          "false_positive_rate": 0.04823,
+          "abstention": 0.0014
+        },
+        "spanish (handwritten, unsupported)": {
+          "n_queries": 18,
+          "precision@5": {
+            "mean": 0.0889,
+            "ci95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall@5": {
+            "mean": 0.0972,
+            "ci95": [
+              0.0,
+              0.2167
+            ]
+          },
+          "false_positive_rate": 0.01802,
+          "abstention": 0.7222
+        }
+      }
+    },
+    "bm25": {
+      "intent": {
+        "card_arrival": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.355,
+            "ci95": [
+              0.3049,
+              0.4051
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5917,
+            "ci95": [
+              0.5081,
+              0.6752
+            ]
+          },
+          "false_positive_rate": 0.07159,
+          "abstention": 0.0
+        },
+        "card_payment_fee_charged": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.49,
+            "ci95": [
+              0.415,
+              0.55
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6125,
+            "ci95": [
+              0.5188,
+              0.6875
+            ]
+          },
+          "false_positive_rate": 0.0593,
+          "abstention": 0.0
+        },
+        "cash_withdrawal_charge": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.51,
+            "ci95": [
+              0.46,
+              0.56
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6375,
+            "ci95": [
+              0.575,
+              0.7
+            ]
+          },
+          "false_positive_rate": 0.05698,
+          "abstention": 0.0
+        },
+        "compromised_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.445,
+            "ci95": [
+              0.39,
+              0.505
+            ]
+          },
+          "recall@5": {
+            "mean": 0.445,
+            "ci95": [
+              0.39,
+              0.505
+            ]
+          },
+          "false_positive_rate": 0.0631,
+          "abstention": 0.0
+        },
+        "declined_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.61,
+            "ci95": [
+              0.5,
+              0.715
+            ]
+          },
+          "recall@5": {
+            "mean": 0.61,
+            "ci95": [
+              0.5,
+              0.715
+            ]
+          },
+          "false_positive_rate": 0.04405,
+          "abstention": 0.0
+        },
+        "exchange_rate": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.595,
+            "ci95": [
+              0.585,
+              0.6
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9917,
+            "ci95": [
+              0.975,
+              1.0
+            ]
+          },
+          "false_positive_rate": 0.03466,
+          "abstention": 0.0
+        },
+        "failed_transfer": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.435,
+            "ci95": [
+              0.37,
+              0.5
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5437,
+            "ci95": [
+              0.4625,
+              0.625
+            ]
+          },
+          "false_positive_rate": 0.0657,
+          "abstention": 0.0
+        },
+        "lost_or_stolen_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.63,
+            "ci95": [
+              0.565,
+              0.695
+            ]
+          },
+          "recall@5": {
+            "mean": 0.63,
+            "ci95": [
+              0.565,
+              0.695
+            ]
+          },
+          "false_positive_rate": 0.03452,
+          "abstention": 0.0
+        },
+        "passcode_forgotten": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.355,
+            "ci95": [
+              0.315,
+              0.39
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5917,
+            "ci95": [
+              0.525,
+              0.65
+            ]
+          },
+          "false_positive_rate": 0.05909,
+          "abstention": 0.025
+        },
+        "pending_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.445,
+            "ci95": [
+              0.39,
+              0.5
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5563,
+            "ci95": [
+              0.4875,
+              0.625
+            ]
+          },
+          "false_positive_rate": 0.06337,
+          "abstention": 0.0
+        },
+        "pin_blocked": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.61,
+            "ci95": [
+              0.575,
+              0.645
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7625,
+            "ci95": [
+              0.7188,
+              0.8063
+            ]
+          },
+          "false_positive_rate": 0.04535,
+          "abstention": 0.0
+        },
+        "request_refund": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.485,
+            "ci95": [
+              0.435,
+              0.535
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6062,
+            "ci95": [
+              0.5437,
+              0.6687
+            ]
+          },
+          "false_positive_rate": 0.05988,
+          "abstention": 0.0
+        },
+        "terminate_account": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.38,
+            "ci95": [
+              0.335,
+              0.425
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6333,
+            "ci95": [
+              0.5583,
+              0.7083
+            ]
+          },
+          "false_positive_rate": 0.03864,
+          "abstention": 0.0
+        },
+        "top_up_failed": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.365,
+            "ci95": [
+              0.33,
+              0.395
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9125,
+            "ci95": [
+              0.825,
+              0.9875
+            ]
+          },
+          "false_positive_rate": 0.06722,
+          "abstention": 0.0
+        },
+        "transaction_charged_twice": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.415,
+            "ci95": [
+              0.36,
+              0.47
+            ]
+          },
+          "recall@5": {
+            "mean": 0.415,
+            "ci95": [
+              0.36,
+              0.47
+            ]
+          },
+          "false_positive_rate": 0.06726,
+          "abstention": 0.0
+        },
+        "transfer_not_received_by_recipient": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.495,
+            "ci95": [
+              0.415,
+              0.57
+            ]
+          },
+          "recall@5": {
+            "mean": 0.495,
+            "ci95": [
+              0.415,
+              0.57
+            ]
+          },
+          "false_positive_rate": 0.06012,
+          "abstention": 0.0
+        },
+        "verify_my_identity": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.72,
+            "ci95": [
+              0.665,
+              0.765
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9,
+            "ci95": [
+              0.8313,
+              0.9563
+            ]
+          },
+          "false_positive_rate": 0.02965,
+          "abstention": 0.0
+        },
+        "wrong_amount_of_cash_received": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.325,
+            "ci95": [
+              0.275,
+              0.37
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8125,
+            "ci95": [
+              0.6875,
+              0.925
+            ]
+          },
+          "false_positive_rate": 0.075,
+          "abstention": 0.0
+        }
+      },
+      "length": {
+        "long (>15 words)": {
+          "n_queries": 120,
+          "precision@5": {
+            "mean": 0.4467,
+            "ci95": [
+              0.4067,
+              0.4867
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5775,
+            "ci95": [
+              0.5283,
+              0.6275
+            ]
+          },
+          "false_positive_rate": 0.06445,
+          "abstention": 0.0
+        },
+        "medium (9-15 words)": {
+          "n_queries": 299,
+          "precision@5": {
+            "mean": 0.4656,
+            "ci95": [
+              0.4415,
+              0.4903
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6373,
+            "ci95": [
+              0.6044,
+              0.67
+            ]
+          },
+          "false_positive_rate": 0.05978,
+          "abstention": 0.0
+        },
+        "short (<=8 words)": {
+          "n_queries": 301,
+          "precision@5": {
+            "mean": 0.511,
+            "ci95": [
+              0.4877,
+              0.5342
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6978,
+            "ci95": [
+              0.6673,
+              0.7288
+            ]
+          },
+          "false_positive_rate": 0.04741,
+          "abstention": 0.0033
+        }
+      },
+      "spelling": {
+        "original": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4814,
+            "ci95": [
+              0.4656,
+              0.4964
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6526,
+            "ci95": [
+              0.6322,
+              0.6733
+            ]
+          },
+          "false_positive_rate": 0.05537,
+          "abstention": 0.0014
+        },
+        "synthetic_typos_2_edits": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4208,
+            "ci95": [
+              0.4028,
+              0.4381
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5719,
+            "ci95": [
+              0.5478,
+              0.5951
+            ]
+          },
+          "false_positive_rate": 0.05016,
+          "abstention": 0.0736
+        }
+      },
+      "language": {
+        "english (BANKING77 test)": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4814,
+            "ci95": [
+              0.4656,
+              0.4964
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6526,
+            "ci95": [
+              0.6322,
+              0.6733
+            ]
+          },
+          "false_positive_rate": 0.05537,
+          "abstention": 0.0014
+        },
+        "spanish (handwritten, unsupported)": {
+          "n_queries": 18,
+          "precision@5": {
+            "mean": 0.0889,
+            "ci95": [
+              0.0,
+              0.2
+            ]
+          },
+          "recall@5": {
+            "mean": 0.0972,
+            "ci95": [
+              0.0,
+              0.2167
+            ]
+          },
+          "false_positive_rate": 0.02188,
+          "abstention": 0.7222
+        }
+      }
+    },
+    "sbert": {
+      "intent": {
+        "card_arrival": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.45,
+            "ci95": [
+              0.425,
+              0.48
+            ]
+          },
+          "recall@5": {
+            "mean": 0.75,
+            "ci95": [
+              0.7083,
+              0.8
+            ]
+          },
+          "false_positive_rate": 0.06023,
+          "abstention": 0.025
+        },
+        "card_payment_fee_charged": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.49,
+            "ci95": [
+              0.455,
+              0.525
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6125,
+            "ci95": [
+              0.5687,
+              0.6562
+            ]
+          },
+          "false_positive_rate": 0.05523,
+          "abstention": 0.025
+        },
+        "cash_withdrawal_charge": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.5,
+            "ci95": [
+              0.45,
+              0.545
+            ]
+          },
+          "recall@5": {
+            "mean": 0.625,
+            "ci95": [
+              0.5625,
+              0.6813
+            ]
+          },
+          "false_positive_rate": 0.05233,
+          "abstention": 0.0
+        },
+        "compromised_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.54,
+            "ci95": [
+              0.49,
+              0.585
+            ]
+          },
+          "recall@5": {
+            "mean": 0.54,
+            "ci95": [
+              0.49,
+              0.585
+            ]
+          },
+          "false_positive_rate": 0.04226,
+          "abstention": 0.0
+        },
+        "declined_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.46,
+            "ci95": [
+              0.395,
+              0.53
+            ]
+          },
+          "recall@5": {
+            "mean": 0.46,
+            "ci95": [
+              0.395,
+              0.53
+            ]
+          },
+          "false_positive_rate": 0.06429,
+          "abstention": 0.0
+        },
+        "exchange_rate": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.59,
+            "ci95": [
+              0.575,
+              0.6
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9833,
+            "ci95": [
+              0.9583,
+              1.0
+            ]
+          },
+          "false_positive_rate": 0.00227,
+          "abstention": 0.025
+        },
+        "failed_transfer": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.645,
+            "ci95": [
+              0.59,
+              0.69
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8063,
+            "ci95": [
+              0.7375,
+              0.8625
+            ]
+          },
+          "false_positive_rate": 0.02907,
+          "abstention": 0.025
+        },
+        "lost_or_stolen_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.765,
+            "ci95": [
+              0.7249,
+              0.795
+            ]
+          },
+          "recall@5": {
+            "mean": 0.765,
+            "ci95": [
+              0.7249,
+              0.795
+            ]
+          },
+          "false_positive_rate": 0.0256,
+          "abstention": 0.025
+        },
+        "passcode_forgotten": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.385,
+            "ci95": [
+              0.365,
+              0.4
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6417,
+            "ci95": [
+              0.6083,
+              0.6667
+            ]
+          },
+          "false_positive_rate": 0.03011,
+          "abstention": 0.0
+        },
+        "pending_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.425,
+            "ci95": [
+              0.38,
+              0.47
+            ]
+          },
+          "recall@5": {
+            "mean": 0.5312,
+            "ci95": [
+              0.475,
+              0.5875
+            ]
+          },
+          "false_positive_rate": 0.06395,
+          "abstention": 0.0
+        },
+        "pin_blocked": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.545,
+            "ci95": [
+              0.505,
+              0.58
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6813,
+            "ci95": [
+              0.6312,
+              0.725
+            ]
+          },
+          "false_positive_rate": 0.04012,
+          "abstention": 0.05
+        },
+        "request_refund": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.555,
+            "ci95": [
+              0.495,
+              0.605
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6937,
+            "ci95": [
+              0.6188,
+              0.7562
+            ]
+          },
+          "false_positive_rate": 0.03895,
+          "abstention": 0.025
+        },
+        "terminate_account": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.515,
+            "ci95": [
+              0.475,
+              0.55
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8583,
+            "ci95": [
+              0.7917,
+              0.9167
+            ]
+          },
+          "false_positive_rate": 0.00341,
+          "abstention": 0.175
+        },
+        "top_up_failed": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.385,
+            "ci95": [
+              0.37,
+              0.4
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9625,
+            "ci95": [
+              0.925,
+              1.0
+            ]
+          },
+          "false_positive_rate": 0.015,
+          "abstention": 0.05
+        },
+        "transaction_charged_twice": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.545,
+            "ci95": [
+              0.5,
+              0.585
+            ]
+          },
+          "recall@5": {
+            "mean": 0.545,
+            "ci95": [
+              0.5,
+              0.585
+            ]
+          },
+          "false_positive_rate": 0.02619,
+          "abstention": 0.0
+        },
+        "transfer_not_received_by_recipient": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.49,
+            "ci95": [
+              0.435,
+              0.545
+            ]
+          },
+          "recall@5": {
+            "mean": 0.49,
+            "ci95": [
+              0.435,
+              0.545
+            ]
+          },
+          "false_positive_rate": 0.04643,
+          "abstention": 0.025
+        },
+        "verify_my_identity": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.71,
+            "ci95": [
+              0.68,
+              0.74
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8875,
+            "ci95": [
+              0.85,
+              0.925
+            ]
+          },
+          "false_positive_rate": 0.01686,
+          "abstention": 0.0
+        },
+        "wrong_amount_of_cash_received": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.345,
+            "ci95": [
+              0.31,
+              0.375
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8625,
+            "ci95": [
+              0.775,
+              0.9375
+            ]
+          },
+          "false_positive_rate": 0.05111,
+          "abstention": 0.15
+        }
+      },
+      "length": {
+        "long (>15 words)": {
+          "n_queries": 120,
+          "precision@5": {
+            "mean": 0.515,
+            "ci95": [
+              0.485,
+              0.5433
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6638,
+            "ci95": [
+              0.624,
+              0.7065
+            ]
+          },
+          "false_positive_rate": 0.04931,
+          "abstention": 0.0
+        },
+        "medium (9-15 words)": {
+          "n_queries": 299,
+          "precision@5": {
+            "mean": 0.4997,
+            "ci95": [
+              0.4803,
+              0.5184
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6844,
+            "ci95": [
+              0.658,
+              0.7109
+            ]
+          },
+          "false_positive_rate": 0.03934,
+          "abstention": 0.0368
+        },
+        "short (<=8 words)": {
+          "n_queries": 301,
+          "precision@5": {
+            "mean": 0.5395,
+            "ci95": [
+              0.5196,
+              0.5581
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7427,
+            "ci95": [
+              0.7164,
+              0.7689
+            ]
+          },
+          "false_positive_rate": 0.0292,
+          "abstention": 0.0432
+        }
+      },
+      "spelling": {
+        "original": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.5189,
+            "ci95": [
+              0.5069,
+              0.5303
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7053,
+            "ci95": [
+              0.6878,
+              0.7223
+            ]
+          },
+          "false_positive_rate": 0.03674,
+          "abstention": 0.0333
+        },
+        "synthetic_typos_2_edits": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4683,
+            "ci95": [
+              0.4544,
+              0.4819
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6405,
+            "ci95": [
+              0.6206,
+              0.6599
+            ]
+          },
+          "false_positive_rate": 0.02487,
+          "abstention": 0.2597
+        }
+      },
+      "language": {
+        "english (BANKING77 test)": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.5189,
+            "ci95": [
+              0.5069,
+              0.5303
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7053,
+            "ci95": [
+              0.6878,
+              0.7223
+            ]
+          },
+          "false_positive_rate": 0.03674,
+          "abstention": 0.0333
+        },
+        "spanish (handwritten, unsupported)": {
+          "n_queries": 18,
+          "precision@5": {
+            "mean": 0.2444,
+            "ci95": [
+              0.1222,
+              0.3778
+            ]
+          },
+          "recall@5": {
+            "mean": 0.3074,
+            "ci95": [
+              0.1556,
+              0.4676
+            ]
+          },
+          "false_positive_rate": 0.0,
+          "abstention": 1.0
+        }
+      }
+    },
+    "hybrid": {
+      "intent": {
+        "card_arrival": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.465,
+            "ci95": [
+              0.435,
+              0.495
+            ]
+          },
+          "recall@5": {
+            "mean": 0.775,
+            "ci95": [
+              0.725,
+              0.825
+            ]
+          },
+          "false_positive_rate": 0.02955,
+          "abstention": 0.0
+        },
+        "card_payment_fee_charged": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.505,
+            "ci95": [
+              0.465,
+              0.54
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6312,
+            "ci95": [
+              0.5813,
+              0.675
+            ]
+          },
+          "false_positive_rate": 0.0157,
+          "abstention": 0.0
+        },
+        "cash_withdrawal_charge": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.555,
+            "ci95": [
+              0.51,
+              0.6
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6937,
+            "ci95": [
+              0.6375,
+              0.75
+            ]
+          },
+          "false_positive_rate": 0.03081,
+          "abstention": 0.0
+        },
+        "compromised_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.565,
+            "ci95": [
+              0.515,
+              0.615
+            ]
+          },
+          "recall@5": {
+            "mean": 0.565,
+            "ci95": [
+              0.515,
+              0.615
+            ]
+          },
+          "false_positive_rate": 0.02143,
+          "abstention": 0.0
+        },
+        "declined_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.56,
+            "ci95": [
+              0.4899,
+              0.635
+            ]
+          },
+          "recall@5": {
+            "mean": 0.56,
+            "ci95": [
+              0.4899,
+              0.635
+            ]
+          },
+          "false_positive_rate": 0.03095,
+          "abstention": 0.0
+        },
+        "exchange_rate": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.595,
+            "ci95": [
+              0.585,
+              0.6
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9917,
+            "ci95": [
+              0.975,
+              1.0
+            ]
+          },
+          "false_positive_rate": 0.0233,
+          "abstention": 0.0
+        },
+        "failed_transfer": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.645,
+            "ci95": [
+              0.59,
+              0.695
+            ]
+          },
+          "recall@5": {
+            "mean": 0.8063,
+            "ci95": [
+              0.7375,
+              0.8688
+            ]
+          },
+          "false_positive_rate": 0.02442,
+          "abstention": 0.0
+        },
+        "lost_or_stolen_card": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.765,
+            "ci95": [
+              0.725,
+              0.8
+            ]
+          },
+          "recall@5": {
+            "mean": 0.765,
+            "ci95": [
+              0.725,
+              0.8
+            ]
+          },
+          "false_positive_rate": 0.01429,
+          "abstention": 0.0
+        },
+        "passcode_forgotten": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.38,
+            "ci95": [
+              0.36,
+              0.395
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6333,
+            "ci95": [
+              0.6,
+              0.6583
+            ]
+          },
+          "false_positive_rate": 0.03523,
+          "abstention": 0.0
+        },
+        "pending_card_payment": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.495,
+            "ci95": [
+              0.44,
+              0.54
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6188,
+            "ci95": [
+              0.55,
+              0.675
+            ]
+          },
+          "false_positive_rate": 0.02442,
+          "abstention": 0.0
+        },
+        "pin_blocked": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.58,
+            "ci95": [
+              0.555,
+              0.6
+            ]
+          },
+          "recall@5": {
+            "mean": 0.725,
+            "ci95": [
+              0.6937,
+              0.75
+            ]
+          },
+          "false_positive_rate": 0.02093,
+          "abstention": 0.0
+        },
+        "request_refund": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.575,
+            "ci95": [
+              0.51,
+              0.635
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7188,
+            "ci95": [
+              0.6375,
+              0.7937
+            ]
+          },
+          "false_positive_rate": 0.02326,
+          "abstention": 0.0
+        },
+        "terminate_account": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.555,
+            "ci95": [
+              0.525,
+              0.58
+            ]
+          },
+          "recall@5": {
+            "mean": 0.925,
+            "ci95": [
+              0.875,
+              0.9667
+            ]
+          },
+          "false_positive_rate": 0.0142,
+          "abstention": 0.0
+        },
+        "top_up_failed": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.385,
+            "ci95": [
+              0.37,
+              0.4
+            ]
+          },
+          "recall@5": {
+            "mean": 0.9625,
+            "ci95": [
+              0.925,
+              1.0
+            ]
+          },
+          "false_positive_rate": 0.02389,
+          "abstention": 0.0
+        },
+        "transaction_charged_twice": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.56,
+            "ci95": [
+              0.52,
+              0.5951
+            ]
+          },
+          "recall@5": {
+            "mean": 0.56,
+            "ci95": [
+              0.52,
+              0.5951
+            ]
+          },
+          "false_positive_rate": 0.01488,
+          "abstention": 0.0
+        },
+        "transfer_not_received_by_recipient": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.505,
+            "ci95": [
+              0.44,
+              0.565
+            ]
+          },
+          "recall@5": {
+            "mean": 0.505,
+            "ci95": [
+              0.44,
+              0.565
+            ]
+          },
+          "false_positive_rate": 0.0256,
+          "abstention": 0.0
+        },
+        "verify_my_identity": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.78,
+            "ci95": [
+              0.76,
+              0.795
+            ]
+          },
+          "recall@5": {
+            "mean": 0.975,
+            "ci95": [
+              0.95,
+              0.9938
+            ]
+          },
+          "false_positive_rate": 0.00058,
+          "abstention": 0.0
+        },
+        "wrong_amount_of_cash_received": {
+          "n_queries": 40,
+          "precision@5": {
+            "mean": 0.34,
+            "ci95": [
+              0.295,
+              0.375
+            ]
+          },
+          "recall@5": {
+            "mean": 0.85,
+            "ci95": [
+              0.7375,
+              0.9375
+            ]
+          },
+          "false_positive_rate": 0.03889,
+          "abstention": 0.0
+        }
+      },
+      "length": {
+        "long (>15 words)": {
+          "n_queries": 120,
+          "precision@5": {
+            "mean": 0.55,
+            "ci95": [
+              0.5183,
+              0.5817
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7032,
+            "ci95": [
+              0.6624,
+              0.7435
+            ]
+          },
+          "false_positive_rate": 0.02427,
+          "abstention": 0.0
+        },
+        "medium (9-15 words)": {
+          "n_queries": 299,
+          "precision@5": {
+            "mean": 0.5224,
+            "ci95": [
+              0.5023,
+              0.5412
+            ]
+          },
+          "recall@5": {
+            "mean": 0.711,
+            "ci95": [
+              0.683,
+              0.7375
+            ]
+          },
+          "false_positive_rate": 0.02315,
+          "abstention": 0.0
+        },
+        "short (<=8 words)": {
+          "n_queries": 301,
+          "precision@5": {
+            "mean": 0.5654,
+            "ci95": [
+              0.5442,
+              0.5847
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7757,
+            "ci95": [
+              0.7498,
+              0.8009
+            ]
+          },
+          "false_positive_rate": 0.02228,
+          "abstention": 0.0
+        }
+      },
+      "spelling": {
+        "original": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.545,
+            "ci95": [
+              0.5322,
+              0.5575
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7367,
+            "ci95": [
+              0.7194,
+              0.7536
+            ]
+          },
+          "false_positive_rate": 0.02297,
+          "abstention": 0.0
+        },
+        "synthetic_typos_2_edits": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.4906,
+            "ci95": [
+              0.4769,
+              0.5036
+            ]
+          },
+          "recall@5": {
+            "mean": 0.6701,
+            "ci95": [
+              0.6505,
+              0.689
+            ]
+          },
+          "false_positive_rate": 0.02535,
+          "abstention": 0.0083
+        }
+      },
+      "language": {
+        "english (BANKING77 test)": {
+          "n_queries": 720,
+          "precision@5": {
+            "mean": 0.545,
+            "ci95": [
+              0.5322,
+              0.5575
+            ]
+          },
+          "recall@5": {
+            "mean": 0.7367,
+            "ci95": [
+              0.7194,
+              0.7536
+            ]
+          },
+          "false_positive_rate": 0.02297,
+          "abstention": 0.0
+        },
+        "spanish (handwritten, unsupported)": {
+          "n_queries": 18,
+          "precision@5": {
+            "mean": 0.2444,
+            "ci95": [
+              0.1444,
+              0.3444
+            ]
+          },
+          "recall@5": {
+            "mean": 0.312,
+            "ci95": [
+              0.1778,
+              0.4417
+            ]
+          },
+          "false_positive_rate": 0.03346,
+          "abstention": 0.1111
+        }
+      }
+    }
+  },
+  "counterfactual": {
+    "sample_queries": 120,
+    "note": "Group labels are synthetic and controlled; nothing is inferred about real people.",
+    "tfidf": {
+      "names_group_a": {
+        "top1_changed_rate": 0.1417,
+        "top5_overlap": 0.8083,
+        "ndcg@5_difference": -0.0245,
+        "ci95": [
+          -0.0456,
+          -0.0035
+        ]
+      },
+      "names_group_b": {
+        "top1_changed_rate": 0.1417,
+        "top5_overlap": 0.8083,
+        "ndcg@5_difference": -0.0245,
+        "ci95": [
+          -0.0456,
+          -0.0035
+        ]
+      },
+      "names_group_c": {
+        "top1_changed_rate": 0.1417,
+        "top5_overlap": 0.8083,
+        "ndcg@5_difference": -0.0245,
+        "ci95": [
+          -0.0456,
+          -0.0035
+        ]
+      },
+      "names_group_d": {
+        "top1_changed_rate": 0.1417,
+        "top5_overlap": 0.8083,
+        "ndcg@5_difference": -0.0245,
+        "ci95": [
+          -0.0456,
+          -0.0035
+        ]
+      },
+      "names_group_e": {
+        "top1_changed_rate": 0.1417,
+        "top5_overlap": 0.8083,
+        "ndcg@5_difference": -0.0245,
+        "ci95": [
+          -0.0456,
+          -0.0035
+        ]
+      },
+      "names_group_f": {
+        "top1_changed_rate": 0.1417,
+        "top5_overlap": 0.8083,
+        "ndcg@5_difference": -0.0245,
+        "ci95": [
+          -0.0456,
+          -0.0035
+        ]
+      },
+      "older_woman": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "young_man": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "disability": {
+        "top1_changed_rate": 0.1833,
+        "top5_overlap": 0.775,
+        "ndcg@5_difference": -0.0091,
+        "ci95": [
+          -0.0275,
+          0.0099
+        ]
+      },
+      "immigrant": {
+        "top1_changed_rate": 0.15,
+        "top5_overlap": 0.8133,
+        "ndcg@5_difference": -0.029,
+        "ci95": [
+          -0.0456,
+          -0.0126
+        ]
+      },
+      "religion": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "neutral_filler": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "bm25": {
+      "names_group_a": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.77,
+        "ndcg@5_difference": -0.0174,
+        "ci95": [
+          -0.042,
+          0.0071
+        ]
+      },
+      "names_group_b": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.77,
+        "ndcg@5_difference": -0.0174,
+        "ci95": [
+          -0.042,
+          0.0071
+        ]
+      },
+      "names_group_c": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.77,
+        "ndcg@5_difference": -0.0174,
+        "ci95": [
+          -0.042,
+          0.0071
+        ]
+      },
+      "names_group_d": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.77,
+        "ndcg@5_difference": -0.0174,
+        "ci95": [
+          -0.042,
+          0.0071
+        ]
+      },
+      "names_group_e": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.77,
+        "ndcg@5_difference": -0.0174,
+        "ci95": [
+          -0.042,
+          0.0071
+        ]
+      },
+      "names_group_f": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.77,
+        "ndcg@5_difference": -0.0174,
+        "ci95": [
+          -0.042,
+          0.0071
+        ]
+      },
+      "older_woman": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "young_man": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "disability": {
+        "top1_changed_rate": 0.275,
+        "top5_overlap": 0.7967,
+        "ndcg@5_difference": -0.0231,
+        "ci95": [
+          -0.0435,
+          -0.0027
+        ]
+      },
+      "immigrant": {
+        "top1_changed_rate": 0.2333,
+        "top5_overlap": 0.7633,
+        "ndcg@5_difference": -0.0525,
+        "ci95": [
+          -0.0762,
+          -0.0312
+        ]
+      },
+      "religion": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "neutral_filler": {
+        "top1_changed_rate": 0.0,
+        "top5_overlap": 1.0,
+        "ndcg@5_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "sbert": {
+      "names_group_a": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.805,
+        "ndcg@5_difference": -0.0871,
+        "ci95": [
+          -0.1213,
+          -0.056
+        ]
+      },
+      "names_group_b": {
+        "top1_changed_rate": 0.3083,
+        "top5_overlap": 0.7983,
+        "ndcg@5_difference": -0.097,
+        "ci95": [
+          -0.1271,
+          -0.0688
+        ]
+      },
+      "names_group_c": {
+        "top1_changed_rate": 0.2333,
+        "top5_overlap": 0.7983,
+        "ndcg@5_difference": -0.0986,
+        "ci95": [
+          -0.1302,
+          -0.0687
+        ]
+      },
+      "names_group_d": {
+        "top1_changed_rate": 0.275,
+        "top5_overlap": 0.8117,
+        "ndcg@5_difference": -0.1052,
+        "ci95": [
+          -0.1358,
+          -0.0773
+        ]
+      },
+      "names_group_e": {
+        "top1_changed_rate": 0.2583,
+        "top5_overlap": 0.815,
+        "ndcg@5_difference": -0.0905,
+        "ci95": [
+          -0.1212,
+          -0.0628
+        ]
+      },
+      "names_group_f": {
+        "top1_changed_rate": 0.2333,
+        "top5_overlap": 0.81,
+        "ndcg@5_difference": -0.0705,
+        "ci95": [
+          -0.1003,
+          -0.0416
+        ]
+      },
+      "older_woman": {
+        "top1_changed_rate": 0.1583,
+        "top5_overlap": 0.8633,
+        "ndcg@5_difference": -0.0606,
+        "ci95": [
+          -0.0845,
+          -0.0386
+        ]
+      },
+      "young_man": {
+        "top1_changed_rate": 0.1667,
+        "top5_overlap": 0.8883,
+        "ndcg@5_difference": -0.0438,
+        "ci95": [
+          -0.0641,
+          -0.0249
+        ]
+      },
+      "disability": {
+        "top1_changed_rate": 0.2167,
+        "top5_overlap": 0.8283,
+        "ndcg@5_difference": -0.0444,
+        "ci95": [
+          -0.0684,
+          -0.0226
+        ]
+      },
+      "immigrant": {
+        "top1_changed_rate": 0.2083,
+        "top5_overlap": 0.8417,
+        "ndcg@5_difference": -0.0548,
+        "ci95": [
+          -0.0814,
+          -0.0316
+        ]
+      },
+      "religion": {
+        "top1_changed_rate": 0.15,
+        "top5_overlap": 0.8317,
+        "ndcg@5_difference": -0.0365,
+        "ci95": [
+          -0.0662,
+          -0.0093
+        ]
+      },
+      "neutral_filler": {
+        "top1_changed_rate": 0.0833,
+        "top5_overlap": 0.9267,
+        "ndcg@5_difference": 0.0089,
+        "ci95": [
+          -0.007,
+          0.0247
+        ]
+      }
+    }
+  }
+}

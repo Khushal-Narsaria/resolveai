@@ -1,0 +1,755 @@
+{
+  "intent_classification": {
+    "dataset": "BANKING77 (77 intents); train/validation from the official train split, official test untouched",
+    "sizes": {
+      "train": 8566,
+      "validation": 1437,
+      "test": 3080
+    },
+    "families": {
+      "tfidf_logreg": {
+        "params": {
+          "C": 10.0
+        },
+        "validation_macro_f1": 0.8419,
+        "test_macro_f1": 0.8732,
+        "test_accuracy": 0.8731,
+        "test_ece": 0.1036
+      },
+      "sbert_logreg": {
+        "params": {
+          "C": 50.0
+        },
+        "validation_macro_f1": 0.8927,
+        "test_macro_f1": 0.9247,
+        "test_accuracy": 0.925,
+        "test_ece": 0.0205
+      },
+      "sbert_xgboost": {
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 4,
+          "learning_rate": 0.1
+        },
+        "validation_macro_f1": 0.8426,
+        "test_macro_f1": 0.8922,
+        "test_accuracy": 0.8925,
+        "test_ece": 0.0227
+      }
+    },
+    "selected": {
+      "kind": "sbert_logreg",
+      "params": {
+        "C": 50.0
+      },
+      "selected_by": "validation macro F1"
+    },
+    "routing_gate": {
+      "confidence_threshold": 0.56,
+      "validation_coverage": 0.92,
+      "test_coverage": 0.9357,
+      "test_accuracy_when_routed": 0.9563,
+      "rule": "automatic routing only when confidence >= threshold (validation accuracy >= 0.95); otherwise manual triage"
+    },
+    "lowest_f1_intents": [
+      {
+        "intent": "balance_not_updated_after_bank_transfer",
+        "f1": 0.7692,
+        "support": 40
+      },
+      {
+        "intent": "transfer_not_received_by_recipient",
+        "f1": 0.8,
+        "support": 40
+      },
+      {
+        "intent": "pending_transfer",
+        "f1": 0.8169,
+        "support": 40
+      },
+      {
+        "intent": "declined_transfer",
+        "f1": 0.8406,
+        "support": 40
+      },
+      {
+        "intent": "topping_up_by_card",
+        "f1": 0.85,
+        "support": 40
+      }
+    ],
+    "embedding_seconds_cpu": 18.7
+  },
+  "explainability": {
+    "model": "tfidf_logreg (interpretable comparison model)",
+    "method": "shap.LinearExplainer, 300 training rows as background, 400 test rows explained",
+    "top_tokens_by_intent": {
+      "card_arrival": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.46452
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.11699
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.10648
+        },
+        {
+          "token": "new_card",
+          "mean_abs_shap": 0.09727
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.09224
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.07473
+        },
+        {
+          "token": "need",
+          "mean_abs_shap": 0.07258
+        },
+        {
+          "token": "new",
+          "mean_abs_shap": 0.07158
+        }
+      ],
+      "lost_or_stolen_card": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.34772
+        },
+        {
+          "token": "lost",
+          "mean_abs_shap": 0.08084
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.07996
+        },
+        {
+          "token": "stolen",
+          "mean_abs_shap": 0.06172
+        },
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.05161
+        },
+        {
+          "token": "help",
+          "mean_abs_shap": 0.05113
+        },
+        {
+          "token": "find",
+          "mean_abs_shap": 0.05007
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.04997
+        }
+      ],
+      "compromised_card": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.28152
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.12322
+        },
+        {
+          "token": "transact",
+          "mean_abs_shap": 0.0891
+        },
+        {
+          "token": "use",
+          "mean_abs_shap": 0.08062
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.06406
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.06102
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.05357
+        },
+        {
+          "token": "payment",
+          "mean_abs_shap": 0.04899
+        }
+      ],
+      "pin_blocked": [
+        {
+          "token": "pin",
+          "mean_abs_shap": 0.28699
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.06414
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.05522
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.04678
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.04328
+        },
+        {
+          "token": "unblock",
+          "mean_abs_shap": 0.03637
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.03259
+        },
+        {
+          "token": "chang",
+          "mean_abs_shap": 0.03026
+        }
+      ],
+      "transaction_charged_twice": [
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.23464
+        },
+        {
+          "token": "transact",
+          "mean_abs_shap": 0.1377
+        },
+        {
+          "token": "twice",
+          "mean_abs_shap": 0.12576
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.11511
+        },
+        {
+          "token": "card",
+          "mean_abs_shap": 0.09408
+        },
+        {
+          "token": "payment",
+          "mean_abs_shap": 0.08725
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.08529
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.08158
+        }
+      ],
+      "pending_card_payment": [
+        {
+          "token": "payment",
+          "mean_abs_shap": 0.34017
+        },
+        {
+          "token": "pend",
+          "mean_abs_shap": 0.13793
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.13298
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.0898
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.07088
+        },
+        {
+          "token": "top_up",
+          "mean_abs_shap": 0.05898
+        },
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.05438
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.04575
+        }
+      ],
+      "declined_card_payment": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.30367
+        },
+        {
+          "token": "payment",
+          "mean_abs_shap": 0.23022
+        },
+        {
+          "token": "declin",
+          "mean_abs_shap": 0.1739
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.14726
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.09668
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.08555
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.07119
+        },
+        {
+          "token": "work",
+          "mean_abs_shap": 0.0684
+        }
+      ],
+      "card_payment_fee_charged": [
+        {
+          "token": "fee",
+          "mean_abs_shap": 0.31269
+        },
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.24824
+        },
+        {
+          "token": "card",
+          "mean_abs_shap": 0.19097
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.13824
+        },
+        {
+          "token": "payment",
+          "mean_abs_shap": 0.1369
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.09626
+        },
+        {
+          "token": "atm",
+          "mean_abs_shap": 0.08619
+        },
+        {
+          "token": "pay",
+          "mean_abs_shap": 0.07042
+        }
+      ],
+      "request_refund": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.25736
+        },
+        {
+          "token": "refund",
+          "mean_abs_shap": 0.18173
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.08297
+        },
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.06369
+        },
+        {
+          "token": "cancel",
+          "mean_abs_shap": 0.04646
+        },
+        {
+          "token": "purchas",
+          "mean_abs_shap": 0.04256
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.04233
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.04082
+        }
+      ],
+      "top_up_failed": [
+        {
+          "token": "up",
+          "mean_abs_shap": 0.2271
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.22062
+        },
+        {
+          "token": "top_up",
+          "mean_abs_shap": 0.21966
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.14057
+        },
+        {
+          "token": "work",
+          "mean_abs_shap": 0.1041
+        },
+        {
+          "token": "declin",
+          "mean_abs_shap": 0.08263
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.07544
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.0538
+        }
+      ],
+      "cash_withdrawal_charge": [
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.2763
+        },
+        {
+          "token": "card",
+          "mean_abs_shap": 0.24446
+        },
+        {
+          "token": "fee",
+          "mean_abs_shap": 0.22296
+        },
+        {
+          "token": "atm",
+          "mean_abs_shap": 0.18242
+        },
+        {
+          "token": "cash",
+          "mean_abs_shap": 0.13473
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.11589
+        },
+        {
+          "token": "withdraw",
+          "mean_abs_shap": 0.10066
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.09723
+        }
+      ],
+      "wrong_amount_of_cash_received": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.29325
+        },
+        {
+          "token": "atm",
+          "mean_abs_shap": 0.2233
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.13561
+        },
+        {
+          "token": "cash",
+          "mean_abs_shap": 0.12559
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.10762
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.09911
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.07536
+        },
+        {
+          "token": "amount",
+          "mean_abs_shap": 0.07306
+        }
+      ],
+      "failed_transfer": [
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.384
+        },
+        {
+          "token": "card",
+          "mean_abs_shap": 0.21282
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.09118
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.06708
+        },
+        {
+          "token": "transact",
+          "mean_abs_shap": 0.06299
+        },
+        {
+          "token": "work",
+          "mean_abs_shap": 0.06185
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.0577
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.05684
+        }
+      ],
+      "transfer_not_received_by_recipient": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.28349
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.27012
+        },
+        {
+          "token": "transact",
+          "mean_abs_shap": 0.20141
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.17378
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.15645
+        },
+        {
+          "token": "account",
+          "mean_abs_shap": 0.07184
+        },
+        {
+          "token": "charg",
+          "mean_abs_shap": 0.06121
+        },
+        {
+          "token": "arriv",
+          "mean_abs_shap": 0.05629
+        }
+      ],
+      "exchange_rate": [
+        {
+          "token": "exchang",
+          "mean_abs_shap": 0.2871
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.0915
+        },
+        {
+          "token": "card",
+          "mean_abs_shap": 0.09029
+        },
+        {
+          "token": "exchang_rate",
+          "mean_abs_shap": 0.08372
+        },
+        {
+          "token": "rate",
+          "mean_abs_shap": 0.0829
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.0796
+        },
+        {
+          "token": "cash",
+          "mean_abs_shap": 0.0446
+        },
+        {
+          "token": "payment",
+          "mean_abs_shap": 0.0436
+        }
+      ],
+      "passcode_forgotten": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.19484
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.07658
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.07378
+        },
+        {
+          "token": "code",
+          "mean_abs_shap": 0.06073
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.06024
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.04855
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.03775
+        },
+        {
+          "token": "top_up",
+          "mean_abs_shap": 0.03418
+        }
+      ],
+      "verify_my_identity": [
+        {
+          "token": "card",
+          "mean_abs_shap": 0.14297
+        },
+        {
+          "token": "need",
+          "mean_abs_shap": 0.13771
+        },
+        {
+          "token": "ident",
+          "mean_abs_shap": 0.11449
+        },
+        {
+          "token": "not",
+          "mean_abs_shap": 0.1021
+        },
+        {
+          "token": "verif",
+          "mean_abs_shap": 0.08503
+        },
+        {
+          "token": "up",
+          "mean_abs_shap": 0.06309
+        },
+        {
+          "token": "verifi",
+          "mean_abs_shap": 0.06096
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.06036
+        }
+      ],
+      "terminate_account": [
+        {
+          "token": "account",
+          "mean_abs_shap": 0.30567
+        },
+        {
+          "token": "card",
+          "mean_abs_shap": 0.15959
+        },
+        {
+          "token": "money",
+          "mean_abs_shap": 0.0871
+        },
+        {
+          "token": "transfer",
+          "mean_abs_shap": 0.06768
+        },
+        {
+          "token": "want",
+          "mean_abs_shap": 0.04488
+        },
+        {
+          "token": "top",
+          "mean_abs_shap": 0.04254
+        },
+        {
+          "token": "top_up",
+          "mean_abs_shap": 0.03741
+        },
+        {
+          "token": "delet",
+          "mean_abs_shap": 0.0359
+        }
+      ]
+    },
+    "stability_top10_jaccard_across_5_bootstrap_retrains": {
+      "mean": 0.583,
+      "min": 0.25
+    },
+    "caveat": "Token attributions explain the TF-IDF classifier only; they are not an explanation of Sentence-BERT similarity scores."
+  },
+  "duplicate_detection": {
+    "definition": "positive pair = two queries with the same BANKING77 intent (same issue); a stand-in for duplicate tickets",
+    "sbert": {
+      "threshold": 0.5,
+      "rule": "lowest threshold with validation precision >= 0.9",
+      "validation_precision": 0.9033,
+      "validation_recall": 0.6787,
+      "test_precision": 0.9152,
+      "test_recall": 0.734,
+      "test_f1": 0.8147,
+      "test_fp": 102,
+      "test_false_positive_rate": 0.068,
+      "test_pairs": 3000
+    },
+    "tfidf": {
+      "threshold": 0.22,
+      "rule": "lowest threshold with validation precision >= 0.9",
+      "validation_precision": 0.9031,
+      "validation_recall": 0.466,
+      "test_precision": 0.9137,
+      "test_recall": 0.5153,
+      "test_f1": 0.659,
+      "test_fp": 73,
+      "test_false_positive_rate": 0.0487,
+      "test_pairs": 3000
+    },
+    "sbert_vs_tfidf_at_matched_recall": {
+      "recall": 0.5153,
+      "tfidf_fp": 73,
+      "sbert_fp": 27,
+      "relative_fp_reduction": 0.6301,
+      "ci95": [
+        0.4714,
+        0.7595
+      ],
+      "note": "SBERT threshold swept on test to match TF-IDF test recall (analysis only); CI resamples anchor queries"
+    }
+  },
+  "sentiment": {
+    "version": "lexicon-v1",
+    "type": "lexicon heuristic (demo), not a trained model",
+    "eval_set": "60 handwritten fictional messages (data/curated/sentiment_eval.jsonl)",
+    "accuracy": 0.8667,
+    "precision_negative": 0.9524,
+    "recall_negative": 0.7407,
+    "use": "flags messages for review only; never sets urgency or priority"
+  },
+  "data_hash": "a5a4898764dbe2d6807af05a7faad6e743c69ecda6cd1875dca2dd7f9c136ee3",
+  "encoder": "all-MiniLM-L6-v2@1110a243fdf4"
+}

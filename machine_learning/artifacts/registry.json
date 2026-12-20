@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-20T22:00:27.045709+00:00",
+  "models": [
+    {
+      "task": "embedding",
+      "name": "sentence-bert",
+      "version": "all-MiniLM-L6-v2@1110a243fdf4",
+      "artifact_uri": "hf://sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "data_hash": null,
+      "is_active": true,
+      "metrics": [
+        {
+          "metric": "precision@5",
+          "value": 0.5189,
+          "split": "test",
+          "sample_count": 720
+        },
+        {
+          "metric": "recall@5",
+          "value": 0.7053,
+          "split": "test",
+          "sample_count": 720
+        },
+        {
+          "metric": "mrr@10",
+          "value": 0.9352,
+          "split": "test",
+          "sample_count": 720
+        },
+        {
+          "metric": "ndcg@5",
+          "value": 0.7689,
+          "split": "test",
+          "sample_count": 720
+        },
+        {
+          "metric": "false_positive_rate",
+          "value": 0.0421,
+          "split": "test",
+          "sample_count": 44368
+        }
+      ]
+    },
+    {
+      "task": "intent",
+      "name": "sbert_logreg",
+      "version": "intent-sbert_logreg-v1",
+      "artifact_uri": "machine_learning/artifacts/intent_classifier.joblib",
+      "sha256": "ae31c37bdae7bb76b31e599c8297ec5555bbf9414c511227b3ccab76e554e9c6",
+      "data_hash": "a5a4898764dbe2d6807af05a7faad6e743c69ecda6cd1875dca2dd7f9c136ee3",
+      "is_active": true,
+      "metrics": [
+        {
+          "metric": "macro_f1",
+          "value": 0.9247,
+          "split": "test",
+          "sample_count": 3080
+        },
+        {
+          "metric": "accuracy",
+          "value": 0.925,
+          "split": "test",
+          "sample_count": 3080
+        },
+        {
+          "metric": "ece",
+          "value": 0.0205,
+          "split": "test",
+          "sample_count": 3080
+        },
+        {
+          "metric": "macro_f1",
+          "value": 0.8927,
+          "split": "validation",
+          "sample_count": 1437
+        }
+      ]
+    },
+    {
+      "task": "retrieval_config",
+      "name": "thresholds",
+      "version": "retrieval-v1",
+      "artifact_uri": "machine_learning/artifacts/retrieval_config.json",
+      "sha256": "6c85fed5f160a7b55ced26743b3bb57a3f0b7888e77f6abf6d29f801deff758a",
+      "data_hash": "a5a4898764dbe2d6807af05a7faad6e743c69ecda6cd1875dca2dd7f9c136ee3",
+      "is_active": true,
+      "metrics": [
+        {
+          "metric": "duplicate_f1",
+          "value": 0.8147,
+          "split": "test",
+          "sample_count": 3000
+        },
+        {
+          "metric": "duplicate_false_positive_rate",
+          "value": 0.068,
+          "split": "test",
+          "sample_count": 3000
+        }
+      ]
+    },
+    {
+      "task": "sentiment",
+      "name": "lexicon-heuristic",
+      "version": "lexicon-v1",
+      "artifact_uri": "machine_learning/preprocessing/sentiment.py",
+      "sha256": "8569b1af98ddfbf8bfef9246ece31423c86ffb37ec89fa4b6d92627578ec439a",
+      "data_hash": null,
+      "is_active": true,
+      "metrics": [
+        {
+          "metric": "accuracy",
+          "value": 0.8667,
+          "split": "handwritten",
+          "sample_count": 60
+        }
+      ]
+    }
+  ]
+}
