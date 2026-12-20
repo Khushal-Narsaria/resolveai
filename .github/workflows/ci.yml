@@ -1,0 +1,225 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+  # CI-only values; never real secrets.
+  JWT_SECRET: ci-only-jwt-secret-not-used-anywhere-else-0123456789
+  ATTACHMENT_SIGNING_SECRET: ci-only-attachment-signing-secret-0123456789
+  SEED_PASSWORD: ResolveAI-demo-2026
+  TORCH_CPU: --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+
+jobs:
+  backend:
+    name: Backend · lint, types, migrations, tests, eval smoke
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: resolveai
+          POSTGRES_PASSWORD: resolveai_ci_pw
+          POSTGRES_DB: resolveai_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U resolveai -d resolveai_test" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://resolveai:resolveai_ci_pw@localhost:5432/resolveai_test
+      TEST_DATABASE_URL: postgresql+psycopg://resolveai:resolveai_ci_pw@localhost:5432/resolveai_test
+      REDIS_URL: redis://localhost:6379/0
+      CELERY_BROKER_URL: redis://localhost:6379/1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements*.txt
+            machine_learning/requirements.txt
+      - name: Install
+        run: |
+          pip install $TORCH_CPU
+          pip install -r backend/requirements-dev.txt -r machine_learning/requirements.txt
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Type-check (mypy)
+        working-directory: backend
+        run: mypy app --ignore-missing-imports
+      - name: Migration test (upgrade → downgrade → upgrade, no model drift)
+        working-directory: backend
+        run: |
+          alembic upgrade head
+          alembic downgrade base
+          alembic upgrade head
+          alembic check
+      - name: Data (checksum-verified BANKING77, pinned encoder) and ETL
+        run: |
+          python scripts/download_data.py --model
+          python -m machine_learning.preprocessing.etl
+      - name: Tests (unit, ML regression, database, API, security)
+        working-directory: backend
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: pytest -q
+      - name: Evaluation smoke test
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: python scripts/evaluate_rankers.py --smoke
+
+  frontend:
+    name: Frontend · lint, types, unit tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  e2e:
+    name: End-to-end (Playwright)
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: resolveai
+          POSTGRES_PASSWORD: resolveai_ci_pw
+          POSTGRES_DB: resolveai
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U resolveai -d resolveai" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://resolveai:resolveai_ci_pw@localhost:5432/resolveai
+      REDIS_URL: redis://localhost:6379/0
+      CELERY_BROKER_URL: redis://localhost:6379/1
+      CORS_ORIGINS: http://localhost:5176
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: |
+          pip install $TORCH_CPU
+          pip install -r backend/requirements.txt
+          cd frontend && npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Database, data and synthetic demo seed
+        run: |
+          alembic -c backend/alembic.ini upgrade head
+          python scripts/download_data.py --model
+          python -m machine_learning.preprocessing.etl
+          HF_HUB_OFFLINE=1 python scripts/seed_demo.py
+      - name: Start API, worker, scheduler and web
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: |
+          mkdir -p logs
+          (cd backend && nohup uvicorn app.main:app --port 8000 > ../logs/api.log 2>&1 &)
+          (cd backend && nohup celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=2 > ../logs/worker.log 2>&1 &)
+          (cd backend && nohup celery -A app.workers.celery_app beat --loglevel=INFO -s /tmp/celerybeat-schedule > ../logs/beat.log 2>&1 &)
+          (cd frontend && nohup npx vite --port 5176 --strictPort > ../logs/web.log 2>&1 &)
+          for url in http://localhost:8000/api/v1/health http://localhost:5176; do
+            for i in $(seq 1 90); do curl -fsS "$url" > /dev/null && break; sleep 2; done
+            curl -fsS "$url" > /dev/null
+          done
+      - name: Playwright
+        working-directory: frontend
+        run: npm run test:e2e
+      - name: Upload logs and report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-diagnostics
+          path: |
+            logs/
+            frontend/playwright-report/
+            frontend/test-results/
+          retention-days: 7
+
+  docker:
+    name: Container images build
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API/worker image
+        run: docker build -f backend/Dockerfile -t resolveai-api:ci .
+      - name: Build web image
+        run: docker build -t resolveai-web:ci --build-arg VITE_API_URL=http://localhost:8000 frontend
+      - name: Validate compose file
+        run: docker compose config --quiet
+
+  deploy:
+    # Deploy gate: runs only on main, only after every check passed, and only when a deployment is configured
+    # (repository variable DEPLOY_ENABLED=true plus the secrets below). See docs/deployment.md.
+    name: Deploy (gated)
+    needs: [backend, frontend, e2e, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Apply migrations to the production database
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          JWT_SECRET: ${{ secrets.PRODUCTION_JWT_SECRET }}
+          ATTACHMENT_SIGNING_SECRET: ${{ secrets.PRODUCTION_ATTACHMENT_SIGNING_SECRET }}
+          ENVIRONMENT: production
+        run: |
+          pip install $TORCH_CPU
+          pip install -r backend/requirements.txt
+          alembic -c backend/alembic.ini upgrade head
+      - name: Trigger API, worker, beat and web deploys
+        env:
+          API_HOOK: ${{ secrets.RENDER_API_DEPLOY_HOOK }}
+          WORKER_HOOK: ${{ secrets.RENDER_WORKER_DEPLOY_HOOK }}
+          BEAT_HOOK: ${{ secrets.RENDER_BEAT_DEPLOY_HOOK }}
+          WEB_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          for hook in "$API_HOOK" "$WORKER_HOOK" "$BEAT_HOOK" "$WEB_HOOK"; do
+            if [ -n "$hook" ]; then curl -fsS -X POST "$hook" > /dev/null; fi
+          done
