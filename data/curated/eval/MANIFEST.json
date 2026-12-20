@@ -1,0 +1,27 @@
+{
+  "frozen": true,
+  "kb_version": "kb-2026.12-v1",
+  "corpus_articles": 47,
+  "candidate_pool": "every query is scored against all articles of the frozen corpus; hard negatives are listed per query",
+  "relevance": {
+    "binary": "grade >= 1",
+    "graded_metric": "NDCG uses grades 0/1/2"
+  },
+  "seed": 7,
+  "counts": {
+    "test/ambiguous": 24,
+    "test/in_scope": 720,
+    "test/non_english": 18,
+    "test/out_of_scope": 200,
+    "validation/in_scope": 311,
+    "validation/out_of_scope": 150
+  },
+  "qrels_nonzero": 4103,
+  "sha256": {
+    "queries.jsonl": "3a064851c9a5280b09d422732c285da80c687ebcbf708258c360f484a1c1d008",
+    "qrels.jsonl": "e2be8c39d5559d56c45571ad398454d7718d7e5222eb02d1e4bb90392a5ce3cc",
+    "candidate_pools.jsonl": "9964ebd8c92e44eee0fbbc217746e9082bc07f49d076f473a71f313d602cffa3",
+    "handwritten_queries.jsonl": "6595d6850dbdc87b63e6702cf7f23aa37ee2b908c65978f26c8a2e8309f462ff"
+  },
+  "articles_sha256": "6f4de10923508cb6508c304da50b00d6faf095af3a11b8ef02b42ef31e610cd6"
+}

@@ -1,0 +1,47 @@
+{
+  "_note": "Fictional support taxonomy for the ResolveAI demo bank. 'covered' intents have curated knowledge articles; every BANKING77 intent maps to one routing queue.",
+  "kb_version": "kb-2026.12-v1",
+  "queues": {
+    "CARDS": {"name": "Cards & Security", "first_response_minutes": 60, "resolution_hours": 24},
+    "PAYMENTS": {"name": "Payments & Refunds", "first_response_minutes": 120, "resolution_hours": 48},
+    "CASH": {"name": "Cash & ATM", "first_response_minutes": 120, "resolution_hours": 72},
+    "TRANSFERS": {"name": "Transfers & FX", "first_response_minutes": 120, "resolution_hours": 48},
+    "ACCOUNT": {"name": "Account & Identity", "first_response_minutes": 240, "resolution_hours": 72},
+    "ESCALATIONS": {"name": "Escalations", "first_response_minutes": 30, "resolution_hours": 24}
+  },
+  "covered": [
+    "card_arrival", "lost_or_stolen_card", "compromised_card", "pin_blocked",
+    "transaction_charged_twice", "pending_card_payment", "declined_card_payment", "card_payment_fee_charged",
+    "request_refund", "top_up_failed", "cash_withdrawal_charge", "wrong_amount_of_cash_received",
+    "failed_transfer", "transfer_not_received_by_recipient", "exchange_rate", "passcode_forgotten",
+    "verify_my_identity", "terminate_account"
+  ],
+  "queue_by_intent": {
+    "activate_my_card": "CARDS", "age_limit": "ACCOUNT", "apple_pay_or_google_pay": "CARDS", "atm_support": "CASH",
+    "automatic_top_up": "PAYMENTS", "balance_not_updated_after_bank_transfer": "TRANSFERS",
+    "balance_not_updated_after_cheque_or_cash_deposit": "PAYMENTS", "beneficiary_not_allowed": "TRANSFERS",
+    "cancel_transfer": "TRANSFERS", "card_about_to_expire": "CARDS", "card_acceptance": "CARDS", "card_arrival": "CARDS",
+    "card_delivery_estimate": "CARDS", "card_linking": "CARDS", "card_not_working": "CARDS",
+    "card_payment_fee_charged": "PAYMENTS", "card_payment_not_recognised": "CARDS",
+    "card_payment_wrong_exchange_rate": "TRANSFERS", "card_swallowed": "CASH", "cash_withdrawal_charge": "CASH",
+    "cash_withdrawal_not_recognised": "CARDS", "change_pin": "CARDS", "compromised_card": "CARDS",
+    "contactless_not_working": "CARDS", "country_support": "ACCOUNT", "declined_card_payment": "PAYMENTS",
+    "declined_cash_withdrawal": "CASH", "declined_transfer": "TRANSFERS", "direct_debit_payment_not_recognised": "PAYMENTS",
+    "disposable_card_limits": "CARDS", "edit_personal_details": "ACCOUNT", "exchange_charge": "TRANSFERS",
+    "exchange_rate": "TRANSFERS", "exchange_via_app": "TRANSFERS", "extra_charge_on_statement": "PAYMENTS",
+    "failed_transfer": "TRANSFERS", "fiat_currency_support": "TRANSFERS", "get_disposable_virtual_card": "CARDS",
+    "get_physical_card": "CARDS", "getting_spare_card": "CARDS", "getting_virtual_card": "CARDS",
+    "lost_or_stolen_card": "CARDS", "lost_or_stolen_phone": "ACCOUNT", "order_physical_card": "CARDS",
+    "passcode_forgotten": "ACCOUNT", "pending_card_payment": "PAYMENTS", "pending_cash_withdrawal": "CASH",
+    "pending_top_up": "PAYMENTS", "pending_transfer": "TRANSFERS", "pin_blocked": "CARDS", "receiving_money": "TRANSFERS",
+    "Refund_not_showing_up": "PAYMENTS", "request_refund": "PAYMENTS", "reverted_card_payment?": "PAYMENTS",
+    "supported_cards_and_currencies": "CARDS", "terminate_account": "ACCOUNT", "top_up_by_bank_transfer_charge": "PAYMENTS",
+    "top_up_by_card_charge": "PAYMENTS", "top_up_by_cash_or_cheque": "PAYMENTS", "top_up_failed": "PAYMENTS",
+    "top_up_limits": "PAYMENTS", "top_up_reverted": "PAYMENTS", "topping_up_by_card": "PAYMENTS",
+    "transaction_charged_twice": "PAYMENTS", "transfer_fee_charged": "TRANSFERS", "transfer_into_account": "TRANSFERS",
+    "transfer_not_received_by_recipient": "TRANSFERS", "transfer_timing": "TRANSFERS", "unable_to_verify_identity": "ACCOUNT",
+    "verify_my_identity": "ACCOUNT", "verify_source_of_funds": "ACCOUNT", "verify_top_up": "PAYMENTS",
+    "virtual_card_not_working": "CARDS", "visa_or_mastercard": "CARDS", "why_verify_identity": "ACCOUNT",
+    "wrong_amount_of_cash_received": "CASH", "wrong_exchange_rate_for_cash_withdrawal": "CASH"
+  }
+}

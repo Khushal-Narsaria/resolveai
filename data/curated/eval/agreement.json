@@ -1,0 +1,20 @@
+{
+  "sample": "120 test in-scope pairs, stratified 40/40/40 by rule grade 2/1/0 (grade-0 pairs drawn from hard negatives), seed 2026",
+  "annotator_a": "rule_v1 (intent mapping, applied to every pair)",
+  "annotator_b": "manual review of query text and article by the project author (AI-assisted, blind to rule grade while grading); not an independent human annotator",
+  "exact_agreement": 0.692,
+  "cohen_kappa": 0.538,
+  "cohen_kappa_linear_weighted": 0.656,
+  "binary_agreement_grade_ge_1": 0.833,
+  "binary_cohen_kappa_grade_ge_1": 0.663,
+  "confusion_rule_vs_reviewer": {
+    "0->0": 39,
+    "0->1": 1,
+    "1->0": 19,
+    "1->1": 20,
+    "1->2": 1,
+    "2->1": 16,
+    "2->2": 24
+  },
+  "adjudication": "Rule labels stay as the frozen primary labels (fixed before any ranker was run). The reviewer was stricter: 19 rule grade-1 links judged irrelevant and 16 rule grade-2 pairs judged only partially useful. Because disagreement concentrates on grade-1 links, ranking results are also reported with strict relevance (grade 2 only) as a sensitivity check."
+}

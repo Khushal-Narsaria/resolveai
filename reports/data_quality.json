@@ -1,0 +1,24 @@
+{
+  "validation": {
+    "rows": 13083,
+    "unique_ids": true,
+    "missing_text": 0,
+    "invalid_labels": 0,
+    "non_utf8": 0,
+    "exact_duplicate_rows_after_normalization": 24,
+    "test_rows_identical_to_a_train_row": 7,
+    "labels": 77
+  },
+  "leakage": {
+    "validation_rows_with_train_neighbour_cos_ge_0.92": 0,
+    "validation_rows": 1437,
+    "test_rows_with_train_neighbour_cos_ge_0.92": 1324,
+    "test_rows": 3080
+  },
+  "split_rows": {
+    "train": 8566,
+    "test": 3080,
+    "validation": 1437
+  },
+  "groups": 6236
+}

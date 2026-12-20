@@ -1,0 +1,121 @@
+pair_id,query_id,query_text,query_intent,article_id,article_title,rule_grade,reviewer_grade,agree
+R001,q-b77-test-03028,which kind of documentation do I need for identity check?,verify_my_identity,KB-502,Resetting your passcode without access to your phone,1,0,0
+R002,q-b77-test-01803,I was trying to purchase something at the store today and my card has been declined. Why has this happened?,declined_card_payment,KB-252,Top-up by card declined,1,0,0
+R003,q-b77-test-02287,Can you help me figure out what's happening? I'm trying to transfer money to a friend but it keeps getting returned. I'm not sure what i'm doing wrong.,failed_transfer,KB-411,Recipient has not received my transfer,1,1,1
+R004,q-b77-test-01975,I think something may have happened that caused a charge to show up twice.,transaction_charged_twice,KB-231,Fees on card payments,0,0,1
+R005,q-b77-test-01713,I bought this item and was charged the wrong amount can I get a refund?,request_refund,KB-121,Think your card details were stolen? Secure your account,0,0,1
+R006,q-b77-test-01696,What do I need to do to get a refund?,request_refund,KB-241,Requesting a refund from a merchant,2,2,1
+R007,q-b77-test-02671,I'm not sure why my top up request was denied,top_up_failed,KB-201,Charged twice for the same purchase,0,0,1
+R008,q-b77-test-00479,Help me please! My card was stolen!,lost_or_stolen_card,KB-121,Think your card details were stolen? Secure your account,1,1,1
+R009,q-b77-test-01901,Can you delete my account please?,terminate_account,KB-513,Agent playbook: manual identity review,0,0,1
+R010,q-b77-test-01836,Card payment declined?,declined_card_payment,KB-223,Agent playbook: card decline reason codes,2,2,1
+R011,q-b77-test-00001,"I still have not received my new card, I ordered over a week ago.",card_arrival,KB-103,Agent playbook: reissuing undelivered cards,2,2,1
+R012,q-b77-test-01962,Why am I being charged twice fro a restaurant?,transaction_charged_twice,KB-232,Unexpected card fee on your statement,0,0,1
+R013,q-b77-test-00007,i have not received my card,card_arrival,KB-103,Agent playbook: reissuing undelivered cards,2,2,1
+R014,q-b77-test-00821,"Can I check somewhere if there will be a fee on my payment or not? Seems you are charging in some cases, what's the pattern there?",card_payment_fee_charged,KB-212,How long do pending payments take to clear?,0,0,1
+R015,q-b77-test-01694,Can I have an item refunded?,request_refund,KB-223,Agent playbook: card decline reason codes,0,0,1
+R016,q-b77-test-02913,Why did you charge me for a cash withdrawal?,cash_withdrawal_charge,KB-311,ATM gave the wrong amount of cash,0,0,1
+R017,q-b77-test-01400,I think someone is using my card to make transactions I don't remember.,compromised_card,KB-113,Fraud desk: stolen card reports with disputed transactions,1,1,1
+R018,q-b77-test-00443,"I cant find my card, it's gone.",lost_or_stolen_card,KB-112,Found your card after reporting it lost?,2,1,0
+R019,q-b77-test-00848,The transfer I did hasn't arrived,transfer_not_received_by_recipient,KB-402,Checking recipient details before you send,1,1,1
+R020,q-b77-test-00785,I have got out the wrong amount from an ATM. Please tell me the process to get the cash back as in app its showing the amount i have been actually received.,wrong_amount_of_cash_received,KB-312,Agent playbook: ATM cash discrepancy claims,2,2,1
+R021,q-b77-test-03019,What are the steps to verify my identity?,verify_my_identity,KB-501,Forgot your app passcode,0,0,1
+R022,q-b77-test-00102,The exchange rates are?,exchange_rate,KB-422,Weekend and out-of-hours exchange markups,2,1,0
+R023,q-b77-test-01800,My credit card was declined.,declined_card_payment,KB-222,Declined online payments and 3-D Secure,2,1,0
+R024,q-b77-test-01526,Something is wrong with my password.,passcode_forgotten,KB-512,Identity documents we accept,1,0,0
+R025,q-b77-test-01974,I noticed after looking over my transactions that I have been charged twice from an earlier restaurant visit this week. Is it possible that one of these can be removed so I get the money back for the one that is not accurate?,transaction_charged_twice,KB-202,Duplicate authorisation vs duplicate payment,2,2,1
+R026,q-b77-test-00084,How do I find the exchange rate?,exchange_rate,KB-402,Checking recipient details before you send,0,0,1
+R027,q-b77-test-00839,They charged me for paying with my card.,card_payment_fee_charged,KB-302,Free withdrawal allowance,0,0,1
+R028,q-b77-test-02668,What's the deal? My card was just denied for top up. Why is it not going through?,top_up_failed,KB-231,Fees on card payments,0,0,1
+R029,q-b77-test-01681,Can I receive a refund for my item?,request_refund,KB-243,Agent playbook: chargeback eligibility,2,1,0
+R030,q-b77-test-01530,Can I be given a new passcode?,passcode_forgotten,KB-502,Resetting your passcode without access to your phone,2,2,1
+R031,q-b77-test-03013,I need some help with identity verification.,verify_my_identity,KB-521,Closing your account,0,0,1
+R032,q-b77-test-00105,How much will I get with the exchange rate?,exchange_rate,KB-231,Fees on card payments,1,1,1
+R033,q-b77-test-02676,How do I know if my top up was unsuccessful?,top_up_failed,KB-251,Top-up failed: common causes,2,2,1
+R034,q-b77-test-01418,"Someone has my card number, freeze my account.",compromised_card,KB-111,Lost or stolen card: freeze and replace it,1,2,0
+R035,q-b77-test-00448,Help! Someone stole my card!,lost_or_stolen_card,KB-113,Fraud desk: stolen card reports with disputed transactions,2,2,1
+R036,q-b77-test-02642,I have a top up that didn't go through. Why?,top_up_failed,KB-251,Top-up failed: common causes,2,2,1
+R037,q-b77-test-02881,How come I was charged extra when I withdrew cash?,cash_withdrawal_charge,KB-232,Unexpected card fee on your statement,1,1,1
+R038,q-b77-test-00466,Somehow I am missing my card. What should I do?,lost_or_stolen_card,KB-102,My card has not arrived after 10 working days,1,0,0
+R039,q-b77-test-00834,Why was I charged a fee when I paid with card?,card_payment_fee_charged,KB-231,Fees on card payments,2,2,1
+R040,q-b77-test-02674,Problems with top up,top_up_failed,KB-251,Top-up failed: common causes,2,2,1
+R041,q-b77-test-01528,"How do I reset a forgotten passcode, please?",passcode_forgotten,KB-512,Identity documents we accept,1,0,0
+R042,q-b77-test-02311,My transfer did not seem to work.,failed_transfer,KB-401,Bank transfer failed or was returned,2,2,1
+R043,q-b77-test-01616,What is a pending payment?,pending_card_payment,KB-201,Charged twice for the same purchase,1,0,0
+R044,q-b77-test-03024,do the details of my profile have to match my documents,verify_my_identity,KB-511,Verifying your identity,2,1,0
+R045,q-b77-test-02299,Why would a transfer fail?,failed_transfer,KB-402,Checking recipient details before you send,2,1,0
+R046,q-b77-test-01691,Please stop my purchase.,request_refund,KB-212,How long do pending payments take to clear?,0,1,0
+R047,q-b77-test-00827,I have been charged with a fee for paying with my card.,card_payment_fee_charged,KB-421,How exchange rates are calculated,1,0,0
+R048,q-b77-test-02902,An ATM fee was attached to my recent withdrawal.,cash_withdrawal_charge,KB-302,Free withdrawal allowance,2,2,1
+R049,q-b77-test-01614,I am waiting for a payment to go through.,pending_card_payment,KB-201,Charged twice for the same purchase,1,0,0
+R050,q-b77-test-01432,"There are a few transaction that I don't recognize, I think someone managed to get my card details and use it.",compromised_card,KB-113,Fraud desk: stolen card reports with disputed transactions,1,1,1
+R051,q-b77-test-01689,"I wasn't charged the correct amount for an item I purchased, how can I fix this?",request_refund,KB-243,Agent playbook: chargeback eligibility,2,1,0
+R052,q-b77-test-01823,My card was not accepted.,declined_card_payment,KB-241,Requesting a refund from a merchant,0,0,1
+R053,q-b77-test-03016,What kind of documents do I need for the identity check?,verify_my_identity,KB-513,Agent playbook: manual identity review,2,1,0
+R054,q-b77-test-01817,Do you know why my card payment did not work?,declined_card_payment,KB-222,Declined online payments and 3-D Secure,2,1,0
+R055,q-b77-test-01680,"Hello- It is urgent I get a refund on this product. The merchant has not been helpful, what can I do now to get this resolved ASAP?",request_refund,KB-252,Top-up by card declined,0,0,1
+R056,q-b77-test-01685,I need a refund on an item I have not received. Am I able to simply cancel the payment? I don't know how to do this.,request_refund,KB-122,Disputing payments you did not make,1,1,1
+R057,q-b77-test-02668,What's the deal? My card was just denied for top up. Why is it not going through?,top_up_failed,KB-203,Agent playbook: duplicate charge investigation,0,0,1
+R058,q-b77-test-03000,What can I use to verify my identify?,verify_my_identity,KB-512,Identity documents we accept,2,2,1
+R059,q-b77-test-02300,What are your policies for card transfers?,failed_transfer,KB-411,Recipient has not received my transfer,1,1,1
+R060,q-b77-test-00023,I ordered my card 2 weeks ago and it still isn't here? What do I do?,card_arrival,KB-111,Lost or stolen card: freeze and replace it,0,0,1
+R061,q-b77-test-01552,How do I reset the passcode?,passcode_forgotten,KB-512,Identity documents we accept,1,0,0
+R062,q-b77-test-01835,My card didn't work in one of the shops.,declined_card_payment,KB-201,Charged twice for the same purchase,0,0,1
+R063,q-b77-test-01885,I'm tired of all the problems I've had. I want to quit this account!,terminate_account,KB-523,Agent playbook: account closure requests,2,2,1
+R064,q-b77-test-00454,I lost my wallet today with all my credit cards. Will you please block the card and send a replacement?,lost_or_stolen_card,KB-112,Found your card after reporting it lost?,2,1,0
+R065,q-b77-test-01890,I am highly unsatisfied with this company and want to delete my account!,terminate_account,KB-523,Agent playbook: account closure requests,2,2,1
+R066,q-b77-test-00535,Can you unlock my pin? I think I entered the wrong pin too many times.,pin_blocked,KB-102,My card has not arrived after 10 working days,0,0,1
+R067,q-b77-test-01635,I had a payment that I made and it's been some amount of time and would like to know when it's suppose to go though.,pending_card_payment,KB-201,Charged twice for the same purchase,1,0,0
+R068,q-b77-test-02285,My transfer did not go through.,failed_transfer,KB-402,Checking recipient details before you send,2,1,0
+R069,q-b77-test-00459,I need help with a lost card,lost_or_stolen_card,KB-102,My card has not arrived after 10 working days,1,0,0
+R070,q-b77-test-01827,Please explain why my card was declined?,declined_card_payment,KB-221,Why was my card payment declined?,2,2,1
+R071,q-b77-test-00835,There is a fee on my account. Why?,card_payment_fee_charged,KB-251,Top-up failed: common causes,0,0,1
+R072,q-b77-test-02912,I was charged for a cash withdrawal.,cash_withdrawal_charge,KB-231,Fees on card payments,1,0,0
+R073,q-b77-test-01827,Please explain why my card was declined?,declined_card_payment,KB-243,Agent playbook: chargeback eligibility,0,0,1
+R074,q-b77-test-00823,I paid with card and I think there was a fee applied.,card_payment_fee_charged,KB-243,Agent playbook: chargeback eligibility,0,0,1
+R075,q-b77-test-00768,The amount of cash I received was different than what I requested.,wrong_amount_of_cash_received,KB-312,Agent playbook: ATM cash discrepancy claims,2,2,1
+R076,q-b77-test-01800,My credit card was declined.,declined_card_payment,KB-211,Why is my card payment still pending?,0,0,1
+R077,q-b77-test-01414,I think someone else is using my card. There are transactions I didn't make.,compromised_card,KB-111,Lost or stolen card: freeze and replace it,1,1,1
+R078,q-b77-test-02314,Says my transfer can't be completed?,failed_transfer,KB-402,Checking recipient details before you send,2,1,0
+R079,q-b77-test-01710,Hello! I recently made a purchase and I'm needing to cancel my order and process a refund as soon as possible.,request_refund,KB-122,Disputing payments you did not make,1,1,1
+R080,q-b77-test-00525,I used the wrong ping too many times and now the account is blocked. How do I unblock?,pin_blocked,KB-102,My card has not arrived after 10 working days,0,0,1
+R081,q-b77-test-01831,They declined my card payment.,declined_card_payment,KB-132,Unblocking your PIN at an ATM,0,0,1
+R082,q-b77-test-01805,My card was declined in a shop,declined_card_payment,KB-131,PIN blocked after too many wrong attempts,1,1,1
+R083,q-b77-test-01806,Why did it decline my payment?,declined_card_payment,KB-222,Declined online payments and 3-D Secure,2,1,0
+R084,q-b77-test-00457,Help! I can't find my card.,lost_or_stolen_card,KB-103,Agent playbook: reissuing undelivered cards,0,0,1
+R085,q-b77-test-01987,My card has been charged two separate times for a single transaction.,transaction_charged_twice,KB-241,Requesting a refund from a merchant,1,1,1
+R086,q-b77-test-00479,Help me please! My card was stolen!,lost_or_stolen_card,KB-133,Agent playbook: PIN unblock requests,0,0,1
+R087,q-b77-test-01800,My credit card was declined.,declined_card_payment,KB-242,Refund not showing in your account,0,0,1
+R088,q-b77-test-01638,I have a pending payment in my account that I paid a while back ago and it still hasnt gone through. Why would it show pending for so long?,pending_card_payment,KB-223,Agent playbook: card decline reason codes,0,0,1
+R089,q-b77-test-01426,"I'm not certain, but someone may be using my card.",compromised_card,KB-111,Lost or stolen card: freeze and replace it,1,1,1
+R090,q-b77-test-02905,"While I was checking out in the grocery store, I realized I needed cash so I requested some. However, I noticed there was a fee for this transaction. Why did I get charged a fee?",cash_withdrawal_charge,KB-311,ATM gave the wrong amount of cash,0,0,1
+R091,q-b77-test-02280,dont understand why transfer failed,failed_transfer,KB-411,Recipient has not received my transfer,1,1,1
+R092,q-b77-test-01815,I'm really stuck. I don't know why but my card payment has not gone through.,declined_card_payment,KB-252,Top-up by card declined,1,0,0
+R093,q-b77-test-00867,I made a transaction and it is taking a very long time to go through.,transfer_not_received_by_recipient,KB-401,Bank transfer failed or was returned,1,0,0
+R094,q-b77-test-01834,My card payment did not complete.,declined_card_payment,KB-203,Agent playbook: duplicate charge investigation,0,0,1
+R095,q-b77-test-01966,Why is there more then one charge on my card I only paid for one not twice how can I fix this?,transaction_charged_twice,KB-212,How long do pending payments take to clear?,0,0,1
+R096,q-b77-test-00440,"My entire gym bag, including my wallet, was stolen out of my locker today. Everything in my wallet is gone - how do I block the card to make it can't be used?",lost_or_stolen_card,KB-111,Lost or stolen card: freeze and replace it,2,2,1
+R097,q-b77-test-02641,"Heyy I tried to top up with my card today but it failed! I just got the couple days before but it has worked last time. What's going on, can you double check please?",top_up_failed,KB-201,Charged twice for the same purchase,0,0,1
+R098,q-b77-test-01422,My card has been compromised,compromised_card,KB-113,Fraud desk: stolen card reports with disputed transactions,1,1,1
+R099,q-b77-test-01970,Can you please check if I was charged twice?,transaction_charged_twice,KB-211,Why is my card payment still pending?,1,0,0
+R100,q-b77-test-00878,I am still awaiting the completion of the transaction.,transfer_not_received_by_recipient,KB-401,Bank transfer failed or was returned,1,0,0
+R101,q-b77-test-00869,How long will it take for my transaction to be completed?,transfer_not_received_by_recipient,KB-402,Checking recipient details before you send,1,0,0
+R102,q-b77-test-01819,Why are you declining my payment? Everything was fine.,declined_card_payment,KB-252,Top-up by card declined,1,0,0
+R103,q-b77-test-01814,Why doesn't the card payment work,declined_card_payment,KB-132,Unblocking your PIN at an ATM,0,0,1
+R104,q-b77-test-02316,Why didn't my transfer go through?,failed_transfer,KB-403,Agent playbook: returned transfer investigation,2,2,1
+R105,q-b77-test-01908,"Your service is terrible,. Delete my account,",terminate_account,KB-522,What happens to your money and data when you close your account,2,1,0
+R106,q-b77-test-00858,"I've just moved address from a place in Durham to a place in Walton-On-The-Naze. I have a new landlord at my new house and they haven't got my payment but I know I sent it on time, can you check they got it please?",transfer_not_received_by_recipient,KB-411,Recipient has not received my transfer,2,2,1
+R107,q-b77-test-01600,"My card payment is still on hold, why is it so?",pending_card_payment,KB-211,Why is my card payment still pending?,2,2,1
+R108,q-b77-test-01808,Can you look at my account ans see why my card was declined,declined_card_payment,KB-211,Why is my card payment still pending?,0,0,1
+R109,q-b77-test-03021,What things do I need to verify my identity?,verify_my_identity,KB-512,Identity documents we accept,2,2,1
+R110,q-b77-test-01551,Can I reset my password? I don't know what it is.,passcode_forgotten,KB-502,Resetting your passcode without access to your phone,2,1,0
+R111,q-b77-test-00465,My bags were stolen. I need a new card but need to cancel the stolen one.,lost_or_stolen_card,KB-121,Think your card details were stolen? Secure your account,1,1,1
+R112,q-b77-test-01966,Why is there more then one charge on my card I only paid for one not twice how can I fix this?,transaction_charged_twice,KB-241,Requesting a refund from a merchant,1,1,1
+R113,q-b77-test-01696,What do I need to do to get a refund?,request_refund,KB-252,Top-up by card declined,0,0,1
+R114,q-b77-test-00544,Are you able to unblock my pin?,pin_blocked,KB-221,Why was my card payment declined?,1,0,0
+R115,q-b77-test-01806,Why did it decline my payment?,declined_card_payment,KB-231,Fees on card payments,0,0,1
+R116,q-b77-test-02293,Why has my transfer failed?,failed_transfer,KB-411,Recipient has not received my transfer,1,1,1
+R117,q-b77-test-01995,I recently got charged twice from a restaurant that I was at this week and I would like for one of those payments to be removed from my account.,transaction_charged_twice,KB-242,Refund not showing in your account,0,0,1
+R118,q-b77-test-02314,Says my transfer can't be completed?,failed_transfer,KB-413,Agent playbook: payment trace requests,0,0,1
+R119,q-b77-test-01428,I think someone got my card details and used it because there are transactions i don't recognize. What do I do now?,compromised_card,KB-113,Fraud desk: stolen card reports with disputed transactions,1,1,1
+R120,q-b77-test-01681,Can I receive a refund for my item?,request_refund,KB-242,Refund not showing in your account,2,1,0
