@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# data: downloaded and derived (reproducible with scripts/download_data.py and the ETL)
+data/raw/
+data/processed/
+
+# runtime storage (attachments, generated reports)
+storage/
+
+# node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# benchmark scratch output
+reports/benchmarks/locust_*
+
+.DS_Store

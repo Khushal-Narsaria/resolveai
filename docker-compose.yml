@@ -1,0 +1,106 @@
+name: resolveai
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-resolveai}:${POSTGRES_PASSWORD:-resolveai_local_pw}@postgres:5432/${POSTGRES_DB:-resolveai}
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+  ATTACHMENT_SIGNING_SECRET: ${ATTACHMENT_SIGNING_SECRET:?set ATTACHMENT_SIGNING_SECRET in .env}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5176}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+  CACHE_ENABLED: ${CACHE_ENABLED:-true}
+  ML_ENABLED: ${ML_ENABLED:-true}
+  RETRIEVAL_MODE: ${RETRIEVAL_MODE:-semantic}
+  ATTACHMENT_DIR: /app/storage/attachments
+  REPORT_DIR: /app/storage/reports
+  HF_HUB_OFFLINE: "1"
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-resolveai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-resolveai_local_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-resolveai}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./database/docker-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["sh", "-c", "alembic -c backend/alembic.ini upgrade head && uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000"]
+    environment: *backend-env
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - attachments:/app/storage/attachments
+      - reports:/app/storage/reports
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 2g
+
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["celery", "--workdir", "backend", "-A", "app.workers.celery_app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *backend-env
+    volumes:
+      - attachments:/app/storage/attachments
+      - reports:/app/storage/reports
+    depends_on:
+      api: { condition: service_healthy }
+    mem_limit: 2g
+
+  beat:
+    # Exactly one scheduler: outbox dispatch every second, SLA sweep every 5 minutes, auto-close and housekeeping hourly.
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["celery", "--workdir", "backend", "-A", "app.workers.celery_app", "beat", "--loglevel=INFO", "--schedule", "/tmp/celerybeat-schedule"]
+    environment: *backend-env
+    depends_on:
+      api: { condition: service_healthy }
+    mem_limit: 256m
+
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "5176:80"
+    depends_on:
+      - api
+
+volumes:
+  pg-data:
+  redis-data:
+  attachments:
+  reports:

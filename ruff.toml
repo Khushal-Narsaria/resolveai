@@ -1,0 +1,21 @@
+line-length = 160
+target-version = "py311"
+extend-exclude = ["*.ipynb", "frontend"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008"]
+
+[lint.per-file-ignores]
+# SQL text is kept on readable lines rather than wrapped mid-clause.
+"backend/app/repositories/*.py" = ["E501"]
+"backend/app/services/reports.py" = ["E501"]
+# Generated migrations and report/table formatting code.
+"backend/migrations/**" = ["E501"]
+"machine_learning/**" = ["E501"]
+"scripts/**" = ["E501"]
+# Test payloads read best as one request per line.
+"backend/tests/**" = ["E501"]
+
+[lint.isort]
+known-first-party = ["app", "machine_learning", "tests"]
