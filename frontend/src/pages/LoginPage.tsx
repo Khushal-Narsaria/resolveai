@@ -53,7 +53,7 @@ export function LoginPage() {
   const retryAfter = error instanceof ApiError && error.status === 429 ? " Too many attempts; wait a minute and try again." : "";
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
+    <div className="access-layout"><section className="access-intro"><span>Support desk</span><h2>Follow a request from first message to resolution.</h2><p>Track your tickets, review the team queue and check which articles support each suggested reply.</p></section>
       <div className="w-full max-w-md space-y-4">
         <div className="text-center">
           <img src="/favicon.svg" alt="" className="mx-auto h-10 w-10" />
