@@ -1,4 +1,8 @@
-# ResolveAI: customer support with semantic knowledge recommendations
+# ResolveAI · Customer support and article search
+
+[Quick start](#quick-start) · [What it does](#what-it-does) · [Portfolio](https://khushal-narsaria.github.io/)
+
+Follow a ticket from the customer portal to the agent queue. Open the explanation for a suggested article, then compare search quality across the evaluation slices.
 
 ResolveAI is a full-stack support platform. Customers open and follow tickets. Agents work a routed queue, and each
 ticket comes with ranked, explainable knowledge-base recommendations. Administrators manage articles, users and
