@@ -12,3 +12,16 @@
   outline: 2px solid var(--color-brand-600);
   outline-offset: 2px;
 }
+
+.access-layout{display:grid;grid-template-columns:minmax(0,1fr);min-height:100dvh;align-items:center;justify-items:center;padding:28px 20px;background:#f5f7fa;color:#192839;gap:24px}
+.access-intro{max-width:28rem}
+.access-intro span{font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase}
+.access-intro h2{font-size:clamp(26px,3.4vw,48px);line-height:1.12;letter-spacing:-.045em;font-weight:600;margin:16px 0}
+.access-intro p{font-size:16px;line-height:1.65}
+.access-layout form{border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 28px #16244809}
+.access-layout input{min-height:44px;font-size:16px}
+.access-layout button[type=submit]{min-height:44px}
+main h1{letter-spacing:-.035em}main table{font-variant-numeric:tabular-nums}
+main table th{background:#f1f5f9}main tbody tr:hover{background:#f8fafc}
+@media(min-width:900px){.access-layout{padding:0 4vw 0 0;grid-template-columns:minmax(0,47%) 1fr}.access-intro{display:flex;flex-direction:column;justify-content:center;align-self:stretch;max-width:none;width:100%;padding:7vw;background:#103c38;color:#fff}.access-intro p{color:#dae8ef}.access-intro span{color:#88e9d2}}
+@media(max-width:560px){.access-intro p{display:none}.access-intro h2{margin-bottom:0}.access-layout{align-content:center}}
